@@ -1,0 +1,729 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Overview · UN SDG 7 Clean Energy</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+    <script>
+    (function(){
+        try {
+            var t = localStorage.getItem('sdg7_theme_mode_v1');
+            var mode = (t === 'dark') ? 'dark' : 'light';
+            document.documentElement.setAttribute('data-theme', mode);
+            document.documentElement.setAttribute('data-effective-theme', mode);
+        } catch(e) {}
+    })();
+    </script>
+    <link rel="stylesheet" href="styles.css" />
+    <link rel="stylesheet" href="media.css" />
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.3/dist/chart.umd.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.9.3/dist/confetti.browser.min.js"></script>
+    <script src="https://unpkg.com/lucide@0.453.0/dist/umd/lucide.min.js"></script>
+</head>
+<body>
+    <header id="site-header">
+        <div class="nav-inner">
+            <a href="index.html" class="brand"><i data-lucide="zap" width="18" height="18"></i> SDG 7 · Clean Energy</a>
+            <div class="nav-right">
+                <button type="button" class="hamburger" id="hamburger-btn" aria-expanded="false" aria-controls="nav-links">
+                    <i data-lucide="menu" width="16" height="16"></i> Menu
+                </button>
+                <nav class="nav-links" id="nav-links">
+                    <a href="index.html"><i data-lucide="home" width="15" height="15"></i> Overview</a>
+                    <a href="today.html"><i data-lucide="globe" width="15" height="15"></i> Today</a>
+                    <a href="calculator.html"><i data-lucide="bar-chart-3" width="15" height="15"></i> Calculator &amp; Charts</a>
+                    <a href="pledge.html"><i data-lucide="check-circle-2" width="15" height="15"></i> Pledge Form</a>
+                    <a href="explore.html"><i data-lucide="search" width="15" height="15"></i> Search &amp; Quiz</a>
+                    <a href="games.html"><i data-lucide="gamepad-2" width="15" height="15"></i> Mini-Games</a>
+                    <a href="about.html"><i data-lucide="info" width="15" height="15"></i> About</a>
+                </nav>
+                <button type="button" class="theme-btn" id="theme-toggle" aria-label="Switch to dark mode">Dark mode</button>
+                <button type="button" class="motion-btn" id="motion-toggle" aria-pressed="false">Reduce motion</button>
+            </div>
+        </div>
+    </header>
+
+    
+<section class="hero hero-video-section" id="top">
+    <video class="hero-video" autoplay muted loop playsinline poster="../assets/banner.jpg" id="hero-video-el">
+        <source src="../assets/videohero.mp4" type="video/mp4" />
+        Your browser does not support the video tag.
+    </video>
+    <div class="hero-overlay"></div>
+    <button type="button" class="hero-pause-btn" id="hero-pause-btn" aria-label="Pause hero video">
+        <i data-lucide="pause" width="16" height="16"></i> Pause
+    </button>
+    <canvas id="particle-canvas"></canvas>
+    <div class="hero-content">
+        <h1>Affordable &amp; Clean Energy</h1>
+        <div class="typing-line"><span id="typed-text">Power with sun and wind.</span><span class="cursor" id="cursor"></span></div>
+        <p>Helping daily commuters and teens cut fossil fuel use on short trips and build cleaner everyday habits across a multi-page interactive hub.</p>
+        <div class="hero-actions">
+            <a href="calculator.html" class="btn btn-light"><i data-lucide="bar-chart-3" width="17" height="17"></i> Open Fuel Calculator</a>
+            <a href="pledge.html" class="btn btn-primary"><i data-lucide="sparkles" width="17" height="17"></i> Make a Verified Pledge</a>
+            <a href="games.html" class="btn btn-light"><i data-lucide="gamepad-2" width="17" height="17"></i> Play Mini-Games</a>
+        </div>
+    </div>
+</section>
+
+
+    <main>
+        
+<section>
+    <div class="sec-head">
+        <div>
+            <h2>Cleaner Choices &amp; Low-Waste Habits</h2>
+            <p>Too much fossil fuel is used for short trips when sun, wind, and smart planning replace waste.</p>
+        </div>
+    </div>
+    <div class="grid-3">
+        <div class="glass-card">
+            <div class="icon-badge"><i data-lucide="sun" width="20" height="20"></i></div>
+            <h3>Solar &amp; Daylight</h3>
+            <p>Use natural sunlight and solar power first instead of extra lamps or fossil fuels.</p>
+            <a class="source-link" href="https://www.ema.gov.sg/news-events/news/media-releases/2026/Singapore-to-Accelerate-Solar-Deployment-to-Meet-3-GWp-Solar-Target-by-2030" target="_blank" rel="noopener noreferrer"><i data-lucide="external-link" width="13" height="13"></i> EMA 2026: 2 GWp solar deployed (3 GWp 2030 goal)</a>
+            <ul class="ing-list">
+                <li><i data-lucide="sun" width="16" height="16"></i> Open blinds before switching lights on</li>
+                <li><i data-lucide="zap" width="16" height="16"></i> Charge devices during sunny hours</li>
+            </ul>
+        </div>
+        <div class="glass-card">
+            <div class="icon-badge"><i data-lucide="wind" width="20" height="20"></i></div>
+            <h3>Wind &amp; Clean Transit</h3>
+            <p>Clean grids and shared rides cut short-trip fossil fuel use for commuters and teens.</p>
+            <a class="source-link" href="https://www.ema.gov.sg/resources/singapore-energy-statistics/chapter2" target="_blank" rel="noopener noreferrer"><i data-lucide="external-link" width="13" height="13"></i> EMA SES 2026: 4 GW low-carbon regional imports by 2035</a>
+            <ul class="ing-list">
+                <li><i data-lucide="bike" width="16" height="16"></i> Walk or bike short nearby trips</li>
+                <li><i data-lucide="bus" width="16" height="16"></i> Ride buses or carpool with friends</li>
+            </ul>
+        </div>
+        <div class="glass-card">
+            <div class="icon-badge"><i data-lucide="battery-charging" width="20" height="20"></i></div>
+            <h3>Smart Power &amp; Standby Cuts</h3>
+            <p>Unplugging idle chargers and using energy-saving modes cuts wasted electricity every day.</p>
+            <a class="source-link" href="https://tablebuilder.singstat.gov.sg/table/TS/M891421" target="_blank" rel="noopener noreferrer"><i data-lucide="external-link" width="13" height="13"></i> EMA SES 2026: 0.404 kg CO₂/kWh grid factor</a>
+            <ul class="ing-list">
+                <li><i data-lucide="plug" width="16" height="16"></i> Switch off vampire power strips at night</li>
+                <li><i data-lucide="lightbulb" width="16" height="16"></i> Use LED bulbs &amp; eco screen brightness</li>
+            </ul>
+        </div>
+    </div>
+</section>
+
+
+
+<section id="sdg7-campaign-banner">
+    <div class="sec-head">
+        <div>
+            <h2>Clean Commute &amp; Solar Vision</h2>
+            <p>Flat vector morning scene illustrating rooftop solar, wind energy, e-bike charging, and low-carbon short trips in Singapore.</p>
+        </div>
+        <span class="fact-tag" style="margin-top:0;">UN SDG 7 Visual</span>
+    </div>
+    <div class="glass-card" style="overflow:hidden; padding:0;">
+        <img src="../assets/banner.jpg" alt="Singapore clean energy morning illustration with HDB rooftop solar panels, vertical wind turbine, cyclist, and solar-powered transit shelter" style="width:100%; height:auto; display:block; border-radius:16px;" />
+    </div>
+</section>
+
+<section id="live-sg-data">
+    <div class="sec-head">
+        <div>
+            <h2>Live Local Neighbourhood &amp; SDG 7 Feed</h2>
+            <p>Choose from 20 Singapore neighbourhoods (including Ang Mo Kio, Kovan, Serangoon, and more) to view local clean-energy &amp; transit context alongside EMA, SingStat, and LTA data.</p>
+        </div>
+        <span class="live-badge" id="sg-live-status"><span class="live-dot"></span> Syncing local data...</span>
+    </div>
+    <div id="live-offline-updated-banner" class="status-banner offline" role="status" aria-live="polite"></div>
+
+    <div class="glass-card" style="margin-bottom:18px;">
+        <div class="district-bar">
+            <div>
+                <strong style="color:var(--forest); font-size:1rem;">Your Location in Singapore: <span id="active-district-title">Ang Mo Kio</span></strong>
+                <div id="active-district-area" style="font-size:0.85rem; color:var(--muted);">Ang Mo Kio Town Council · North-East Region</div>
+            </div>
+            <div class="area-controls">
+                <span class="area-count-chip">20 Singapore Areas</span>
+                <label for="district-dropdown" style="position:absolute; width:1px; height:1px; overflow:hidden;">Choose Singapore Area</label>
+                <select id="district-dropdown" class="area-select" aria-label="Select one of 20 Singapore areas">
+                    <optgroup label="North-East Region">
+                        <option value="Ang Mo Kio">Ang Mo Kio</option>
+                        <option value="Kovan">Kovan</option>
+                        <option value="Serangoon">Serangoon</option>
+                        <option value="Hougang">Hougang</option>
+                        <option value="Sengkang">Sengkang</option>
+                        <option value="Punggol">Punggol</option>
+                    </optgroup>
+                    <optgroup label="Central Region">
+                        <option value="Bishan">Bishan</button>
+                        <option value="Toa Payoh">Toa Payoh</option>
+                        <option value="Novena">Novena</option>
+                        <option value="Orchard">Orchard</option>
+                        <option value="Bugis">Bugis</option>
+                        <option value="Queenstown">Queenstown</option>
+                    </optgroup>
+                    <optgroup label="East Region">
+                        <option value="Tampines">Tampines</option>
+                        <option value="Bedok">Bedok</option>
+                        <option value="Pasir Ris">Pasir Ris</option>
+                    </optgroup>
+                    <optgroup label="North Region">
+                        <option value="Woodlands">Woodlands</option>
+                        <option value="Yishun">Yishun</option>
+                    </optgroup>
+                    <optgroup label="West Region">
+                        <option value="Jurong East">Jurong East</option>
+                        <option value="Clementi">Clementi</option>
+                        <option value="Choa Chu Kang">Choa Chu Kang</option>
+                    </optgroup>
+                </select>
+            </div>
+        </div>
+        <div class="district-pills" id="district-selector" style="margin-bottom:6px;">
+            <button type="button" class="district-btn active" data-district="Ang Mo Kio">Ang Mo Kio</button>
+            <button type="button" class="district-btn" data-district="Kovan">Kovan</button>
+            <button type="button" class="district-btn" data-district="Serangoon">Serangoon</button>
+            <button type="button" class="district-btn" data-district="Bishan">Bishan</button>
+            <button type="button" class="district-btn" data-district="Punggol">Punggol</button>
+            <button type="button" class="district-btn" data-district="Tampines">Tampines</button>
+            <button type="button" class="district-btn" data-district="Jurong East">Jurong East</button>
+            <button type="button" class="district-btn" data-district="Woodlands">Woodlands</button>
+        </div>
+        <div class="district-meta-grid">
+            <div class="district-stat-box">
+                <div style="font-size:0.78rem; font-weight:700; color:var(--forest);">LOCAL SOLAR &amp; BUILDINGS</div>
+                <div id="dist-solar-note" style="font-size:0.9rem; margin-top:4px;"></div>
+            </div>
+            <div class="district-stat-box">
+                <div style="font-size:0.78rem; font-weight:700; color:var(--forest);">LOCAL TRANSIT &amp; SHORT TRIPS</div>
+                <div id="dist-transit-note" style="font-size:0.9rem; margin-top:4px;"></div>
+            </div>
+            <div class="district-stat-box">
+                <div style="font-size:0.78rem; font-weight:700; color:var(--orange);">NEIGHBOURHOOD ACTION TIP</div>
+                <div id="dist-tip-note" style="font-size:0.9rem; margin-top:4px;"></div>
+            </div>
+        </div>
+        <div style="margin-top:12px; display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:10px;">
+            <a class="source-link" id="dist-source-link" href="https://www.ema.gov.sg/resources/singapore-energy-statistics/chapter2" target="_blank" rel="noopener noreferrer"><i data-lucide="external-link" width="13" height="13"></i> Source: HDB SolarNova &amp; EMA Singapore Energy Statistics 2026</a>
+            <a href="calculator.html" class="btn btn-ghost" style="padding:7px 14px; font-size:0.84rem;">Use Area in Fuel Calculator</a>
+        </div>
+    </div>
+    <div class="grid-3">
+        <div class="glass-card">
+            <div class="icon-badge"><i data-lucide="sun" width="20" height="20"></i></div>
+            <div><span class="counter-val" id="sg-solar-val">2.0 GWp</span></div>
+            <strong>Singapore Installed Solar Capacity</strong>
+            <p style="font-size:0.88rem; color:var(--muted); margin-top:6px;">Reached 2 GWp milestone, accelerating toward <strong>3 GWp by 2030</strong>.</p>
+            <a class="source-link" href="https://www.ema.gov.sg/news-events/news/media-releases/2026/Singapore-to-Accelerate-Solar-Deployment-to-Meet-3-GWp-Solar-Target-by-2030" target="_blank" rel="noopener noreferrer"><i data-lucide="external-link" width="13" height="13"></i> Source: EMA Media Release (2026)</a>
+        </div>
+        <div class="glass-card">
+            <div class="icon-badge"><i data-lucide="zap" width="20" height="20"></i></div>
+            <div><span class="counter-val" id="sg-grid-val">0.404 kg</span></div>
+            <strong>Grid Emission Factor (CO₂ / kWh)</strong>
+            <p style="font-size:0.88rem; color:var(--muted); margin-top:6px;">Every 10 kWh saved at home prevents <strong>4.04 kg of CO₂</strong> from Singapore's grid (91.1% natural gas).</p>
+            <a class="source-link" href="https://www.ema.gov.sg/resources/singapore-energy-statistics/chapter2" target="_blank" rel="noopener noreferrer"><i data-lucide="external-link" width="13" height="13"></i> Source: EMA Singapore Energy Statistics 2026</a>
+        </div>
+        <div class="glass-card">
+            <div class="icon-badge"><i data-lucide="car" width="20" height="20"></i></div>
+            <div><span class="counter-val" id="sg-ves-val">0.12 kg/km</span></div>
+            <strong>LTA Band B Petrol Car Benchmark</strong>
+            <p style="font-size:0.88rem; color:var(--muted); margin-top:6px;">LTA Vehicular Emissions Scheme (VES 2026): Band A ≤0.09 kg/km, Band B 0.091–0.120 kg/km, Band C1 0.121–0.159 kg/km.</p>
+            <a class="source-link" href="https://onemotoring.lta.gov.sg/" target="_blank" rel="noopener noreferrer"><i data-lucide="external-link" width="13" height="13"></i> Source: LTA OneMotoring VES (2026)</a>
+        </div>
+    </div>
+
+    <div class="glass-card sources-panel" style="margin-top:18px;">
+        <h3 style="font-size:1.05rem; color:var(--forest);">Official Local &amp; UN SDG 7 Data Sources</h3>
+        <ul class="sources-list">
+            <li><strong>Energy Market Authority (EMA):</strong> <a href="https://www.ema.gov.sg/resources/singapore-energy-statistics/chapter2" target="_blank" rel="noopener noreferrer">Singapore Energy Statistics 2026 (Chapter 2)</a> — Grid Emission Factor (0.404 kg CO₂/kWh) &amp; Fuel Mix.</li>
+            <li><strong>SingStat Table Builder:</strong> <a href="https://tablebuilder.singstat.gov.sg/table/TS/M891421" target="_blank" rel="noopener noreferrer">Table M891421 (Updated 11 Nov 2026)</a> — SDG 7.2.1 Renewable Energy Share in Total Final Energy Consumption.</li>
+            <li><strong>Data.gov.sg Open Data:</strong> <a href="https://data.gov.sg/datasets?agencies=Energy+Market+Authority+(EMA)" target="_blank" rel="noopener noreferrer">EMA Energy Datasets API</a> — National electricity generation &amp; solar PV records.</li>
+            <li><strong>Land Transport Authority (LTA):</strong> <a href="https://onemotoring.lta.gov.sg/" target="_blank" rel="noopener noreferrer">Vehicular Emissions Scheme (VES 2026)</a> — Passenger car CO₂ emission bands (g/km to kg/km).</li>
+        </ul>
+    </div>
+</section>
+
+
+<section id="sdg7-ai-advisor">
+    <div class="sec-head">
+        <div>
+            <h2>UN SDG 7 Clean Energy AI Advisor</h2>
+            <p>Ask a question about affordable clean energy, short-trip fuel cuts, solar/daylight habits, or home power savings—tailored to your selected Singapore area.</p>
+        </div>
+        <span class="fact-tag" style="margin-top:0;">UN SDG 7 Only</span>
+    </div>
+
+    <div class="glass-card">
+        <div id="ai-status-banner" class="status-banner" role="status" aria-live="polite"></div>
+
+        <div class="ai-prompt-chips" id="ai-sample-chips">
+            <button type="button" class="ai-chip" data-q="How can I cut fossil fuel on short trips near my MRT and park connectors?">Short-trip fuel cuts</button>
+            <button type="button" class="ai-chip" data-q="How do I lower home electricity bills and standby charger waste?">Lower electricity &amp; standby waste</button>
+            <button type="button" class="ai-chip" data-q="How does Singapore solar and clean grid progress connect to daily habits?">Solar &amp; clean grid habits</button>
+            <button type="button" class="ai-chip" data-q="How do solar panels generate electricity?">How solar panels work</button>
+            <button type="button" class="ai-chip" data-q="What is the best pizza recipe?">Test off-topic guardrail</button>
+        </div>
+
+        <form id="ai-advisor-form">
+            <div class="grid-2" style="gap:14px; margin-bottom:6px;">
+                <div class="field" style="margin-bottom:8px;">
+                    <label for="ai-prompt-input"><span>Your UN SDG 7 Question or Goal *</span></label>
+                    <input type="text" id="ai-prompt-input" placeholder="e.g., How do solar panels work, how many watts is 1 kW, or is 57kW a lot?" />
+                </div>
+                <div class="field" style="margin-bottom:8px;">
+                    <label for="ai-focus-select"><span>SDG 7 Focus Area</span></label>
+                    <select id="ai-focus-select">
+                        <option value="auto">Auto-Detect UN SDG 7 Topic</option>
+                        <option value="transit">Clean Transit &amp; Short Trips</option>
+                        <option value="home">Affordable Home Power &amp; Standby</option>
+                        <option value="clean_grid">Solar, Wind &amp; Clean Grid</option>
+                    </select>
+                </div>
+            </div>
+
+            <div class="field" style="margin-bottom:10px;">
+                <label for="ai-api-key-input" style="display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:6px;">
+                    <span>Optional Gemini API Key (For deeper UN SDG 7 answers · leave blank for built-in mode)</span>
+                    <span id="ai-key-status" style="font-size:0.78rem; color:var(--muted); font-weight:600;">Mode: Keyless Web + On-Device AI</span>
+                </label>
+                <div style="display:flex; gap:8px; align-items:center;">
+                    <input type="password" id="ai-api-key-input" style="flex:1; min-width:180px;" placeholder="Paste Gemini API key (AIza...) or leave blank" autocomplete="off" />
+                    <button type="button" class="btn btn-ghost" id="ai-clear-key-btn" style="white-space:nowrap; padding:9px 12px; font-size:0.82rem;">Clear Key</button>
+                </div>
+            </div>
+
+            <div style="display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:10px;">
+                <div style="display:flex; flex-wrap:wrap; gap:10px;">
+                    <button type="submit" class="btn btn-primary" id="ai-submit-btn"><i data-lucide="sparkles" width="16" height="16"></i> Ask AI Advisor</button>
+                    <button type="button" class="btn btn-ghost" id="ai-retry-btn" style="display:none;"><i data-lucide="rotate-ccw" width="15" height="15"></i> Retry</button>
+                </div>
+                <div style="display:flex; flex-wrap:wrap; align-items:center; gap:14px; font-size:0.84rem; font-weight:600;">
+                    <label style="display:inline-flex; align-items:center; gap:6px; cursor:pointer;">
+                        <input type="checkbox" id="ai-offline-toggle" />
+                        <span>Offline mode</span>
+                    </label>
+                </div>
+            </div>
+        </form>
+
+        <div class="ai-output-box" id="ai-output-box">
+            <div class="ai-output-header">
+                <strong id="ai-res-title" style="color:var(--forest); font-size:1.05rem;">Ready for Your UN SDG 7 Question</strong>
+                <span class="pill" id="ai-res-badge">UN SDG 7 Ready</span>
+            </div>
+            <p id="ai-res-summary" style="font-size:0.93rem; color:var(--muted);">Enter a question above or pick a clean-energy prompt chip to generate a tailored SDG 7 action plan.</p>
+            <ol class="ai-steps" id="ai-res-steps"></ol>
+            <div class="ai-meta-foot">
+                <span id="ai-res-engine">Engine: On-Device SDG 7 Advisor Engine</span>
+                <span>Scope: UN SDG 7 Only (Affordable &amp; Clean Energy)</span>
+            </div>
+        </div>
+    </div>
+</section>
+
+
+
+
+
+
+
+<section id="voiceover-walkthrough">
+    <div class="sec-head">
+        <div>
+            <h2>Audio Website Walkthrough</h2>
+            <p>Listen to a spoken voiceover guide explaining how to navigate and use every interactive tool on this UN SDG 7 website.</p>
+        </div>
+        <span class="fact-tag" style="margin-top:0;">ElevenLabs Voiceover</span>
+    </div>
+    <div class="glass-card" style="overflow:hidden;">
+        <div style="width:100%; max-width:760px; margin:0 auto;">
+            <audio controls preload="metadata" style="width:100%; border-radius:12px;">
+                <source src="voiceover-guide.mp3" type="audio/mpeg" />
+                Your browser does not support the audio element.
+            </audio>
+        </div>
+    </div>
+</section>
+
+<section id="suno-theme-track">
+    <div class="sec-head">
+        <div>
+            <h2>Clean Energy Theme Track</h2>
+            <p>Upbeat ukulele and light percussion backing our UN SDG 7 clean-commute and solar campaign.</p>
+        </div>
+        <span class="fact-tag" style="margin-top:0;">Suno Audio</span>
+    </div>
+    <div class="glass-card" style="overflow:hidden;">
+        <div style="width:100%; max-width:760px; margin:0 auto;">
+            <iframe src="https://suno.com/embed/f592ace3-7505-4820-acfa-e2593354a025" width="760" height="240" style="width:100%; max-width:760px; border-radius:12px;" frameborder="0" allow="autoplay; encrypted-media; fullscreen" allowfullscreen loading="lazy" referrerpolicy="no-referrer-when-downgrade"><a href="https://suno.com/song/f592ace3-7505-4820-acfa-e2593354a025">Listen on Suno</a></iframe>
+        </div>
+    </div>
+</section>
+
+<section id="impact">
+    <div class="sec-head">
+        <div>
+            <h2>Our Class Impact (Saved Across Refresh)</h2>
+            <p>Live progress synced with your saved pledges, calculator fuel savings, and mini-game high scores.</p>
+        </div>
+        <a href="pledge.html" class="btn btn-forest">Add Your Pledge</a>
+    </div>
+    <div class="grid-3">
+        <div class="glass-card">
+            <div><span class="counter-val" id="cnt-trips">120</span><span class="demo-tag">class baseline + pledges</span></div>
+            <strong>Clean trips logged</strong>
+            <div class="goal-track"><div class="goal-fill" id="bar-trips"></div></div>
+        </div>
+        <div class="glass-card">
+            <div><span class="counter-val" id="cnt-devices">85</span><span class="demo-tag">class baseline + pledges</span></div>
+            <strong>Standby chargers unplugged</strong>
+            <div class="goal-track"><div class="goal-fill" id="bar-devices"></div></div>
+        </div>
+        <div class="glass-card">
+            <div><span class="counter-val" id="cnt-pledges">0</span><span class="demo-tag">saved in localStorage</span></div>
+            <strong>Verified pledges made</strong>
+            <div class="goal-track"><div class="goal-fill" id="bar-pledges"></div></div>
+        </div>
+    </div>
+</section>
+
+<section>
+    <div class="sec-head">
+        <div>
+            <h2>Explore All Pages</h2>
+            <p>Every page shares the same unified glassmorphic stylesheet and preserves your data automatically.</p>
+        </div>
+    </div>
+    <div class="grid-2">
+        <div class="glass-card">
+            <h3><i data-lucide="globe" width="18" height="18"></i> Today Around the World</h3>
+            <p style="margin:8px 0 14px; color:var(--muted);">Read English-language UN SDG 7 clean-energy updates from Asia-Pacific, Europe, the Americas, Africa, and the Middle East.</p>
+            <a href="today.html" class="btn btn-ghost">Go to Today Page</a>
+        </div>
+        <div class="glass-card">
+            <h3><i data-lucide="bar-chart-3" width="18" height="18"></i> Interactive Calculator &amp; Charts</h3>
+            <p style="margin:8px 0 14px; color:var(--muted);">Compare solo petrol cars vs. clean transport across Daily, Weekly, Monthly, and Yearly charts—your slider settings stay saved after reload.</p>
+            <a href="calculator.html" class="btn btn-ghost">Go to Calculator</a>
+        </div>
+        <div class="glass-card">
+            <h3><i data-lucide="check-circle-2" width="18" height="18"></i> Input-Checked Pledge Form</h3>
+            <p style="margin:8px 0 14px; color:var(--muted);">Submit a pledge with real-time validation on every input field and view your saved pledge log.</p>
+            <a href="pledge.html" class="btn btn-ghost">Go to Pledge Form</a>
+        </div>
+        <div class="glass-card">
+            <h3><i data-lucide="search" width="18" height="18"></i> Habit Search &amp; 6-Question Quiz</h3>
+            <p style="margin:8px 0 14px; color:var(--muted);">Instantly search clean energy habits by keyword or category, and test your knowledge in the SDG 7 quiz.</p>
+            <a href="explore.html" class="btn btn-ghost">Go to Search &amp; Quiz</a>
+        </div>
+        <div class="glass-card">
+            <h3><i data-lucide="gamepad-2" width="18" height="18"></i> Clean Energy Mini-Games</h3>
+            <p style="margin:8px 0 14px; color:var(--muted);">Play Solar &amp; Wind Catcher (Canvas arcade) and Clean Habit Memory Match with persistent best scores.</p>
+            <a href="games.html" class="btn btn-ghost">Go to Mini-Games</a>
+        </div>
+    </div>
+</section>
+
+    </main>
+
+    <footer>
+        <p><strong>Codefest 2026 UN SDG 7: Affordable &amp; Clean Energy</strong></p>
+        <p><strong>Github:</strong> <a href="https://github.com/alexanderquakezhenwei-boop" target="_blank" rel="noopener noreferrer">alexanderquakezhenwei-boop</a></p>
+        <p><strong>Setup:</strong> Gemini, Suno, Elevenlabs, Ideogram, VS code + Project Folder</p>
+    </footer>
+
+    <script src="common.js"></script>
+    
+<script>
+document.addEventListener('DOMContentLoaded', () => {
+    const heroVideo = document.getElementById('hero-video-el');
+    const pauseBtn = document.getElementById('hero-pause-btn');
+
+    if (heroVideo && pauseBtn) {
+        pauseBtn.addEventListener('click', () => {
+            if (heroVideo.paused) {
+                heroVideo.play();
+                pauseBtn.innerHTML = '<i data-lucide="pause" width="16" height="16"></i> Pause';
+            } else {
+                heroVideo.pause();
+                pauseBtn.innerHTML = '<i data-lucide="play" width="16" height="16"></i> Play';
+            }
+            if (window.lucide) lucide.createIcons();
+        });
+
+        const checkMotion = () => {
+            if (document.body.classList.contains('reduce-motion')) {
+                heroVideo.pause();
+            }
+        };
+        checkMotion();
+        window.addEventListener('sdg7:motionchange', checkMotion);
+    }
+
+    const distDropdown = document.getElementById('district-dropdown');
+    function renderDistrict(name) {
+        const chosen = SGDistrictData.setSelectedDistrict(name);
+        const prof = SGDistrictData.getProfile(chosen);
+        if (distDropdown) distDropdown.value = chosen;
+        document.querySelectorAll('#district-selector .district-btn').forEach(btn => {
+            btn.classList.toggle('active', btn.dataset.district === chosen);
+        });
+        document.getElementById('active-district-title').textContent = prof.name;
+        document.getElementById('active-district-area').textContent = prof.planningArea;
+        document.getElementById('dist-solar-note').textContent = prof.solarHighlight;
+        document.getElementById('dist-transit-note').textContent = prof.transitHighlight;
+        document.getElementById('dist-tip-note').textContent = prof.cleanHabitTip;
+        const dSrc = document.getElementById('dist-source-link');
+        dSrc.href = prof.localSourceUrl;
+        dSrc.innerHTML = `<i data-lucide="external-link" width="13" height="13"></i> Local Source: ${prof.localSourceTitle}`;
+        if (window.lucide) lucide.createIcons();
+    }
+
+    if (distDropdown) {
+        distDropdown.addEventListener('change', () => renderDistrict(distDropdown.value));
+    }
+    document.querySelectorAll('#district-selector .district-btn').forEach(btn => {
+        btn.addEventListener('click', () => renderDistrict(btn.dataset.district));
+    });
+    renderDistrict(SGDistrictData.getSelectedDistrict());
+
+    let latestSGMetrics = null;
+    const liveOfflineBanner = document.getElementById('live-offline-updated-banner');
+
+    function updateLiveOfflineBanner() {
+        if (!liveOfflineBanner) return;
+        const offlineToggleEl = document.getElementById('ai-offline-toggle');
+        const offline = (offlineToggleEl && offlineToggleEl.checked) || (typeof navigator !== 'undefined' && navigator.onLine === false);
+        if (offline) {
+            const cached = SGLocalData.getCachedMetrics();
+            const stamp = (latestSGMetrics && latestSGMetrics.lastUpdatedFormatted)
+                || (cached && cached.lastUpdatedFormatted)
+                || SGLocalData.formatLastUpdated();
+            liveOfflineBanner.textContent = `Offline · last updated at ${stamp}`;
+            liveOfflineBanner.classList.add('show');
+        } else {
+            liveOfflineBanner.classList.remove('show');
+            liveOfflineBanner.textContent = '';
+        }
+    }
+
+    function refreshLiveFeed() {
+        SGLocalData.fetchLiveMetrics().then(data => {
+            latestSGMetrics = data;
+            const currentDist = SGDistrictData.getSelectedDistrict();
+            const badge = document.getElementById('sg-live-status');
+            if (badge) {
+                badge.innerHTML = `<span class="live-dot"></span> ${currentDist} · ${data.statusLabel}`;
+            }
+            document.getElementById('sg-solar-val').textContent = `${data.solarInstalledGWp.toFixed(1)} GWp`;
+            document.getElementById('sg-grid-val').textContent = `${data.gridEmissionFactorKgPerKwh.toFixed(3)} kg`;
+            document.getElementById('sg-ves-val').textContent = `${data.ltaBandBCo2KgPerKm.toFixed(2)} kg/km`;
+            updateLiveOfflineBanner();
+        });
+    }
+
+    refreshLiveFeed();
+
+    const phrases = ['Power with sun and wind.', 'Cut short-trip fossil fuels.', 'Save energy every day.'];
+    const typedEl = document.getElementById('typed-text');
+    let pIdx = 0, cIdx = phrases[0].length, deleting = true;
+
+    setInterval(() => {
+        if (document.body.classList.contains('reduce-motion')) {
+            typedEl.textContent = phrases[0];
+            return;
+        }
+        const word = phrases[pIdx];
+        if (!deleting) {
+            cIdx++;
+            typedEl.textContent = word.slice(0, cIdx);
+            if (cIdx >= word.length) deleting = true;
+        } else {
+            cIdx--;
+            typedEl.textContent = word.slice(0, Math.max(1, cIdx));
+            if (cIdx <= 1) {
+                deleting = false;
+                pIdx = (pIdx + 1) % phrases.length;
+            }
+        }
+    }, 135);
+
+    const GOAL = 200;
+    const savedPledges = SDG7Store.getPledges();
+    const pledgeCount = savedPledges.length;
+    const tripsCount = 120 + savedPledges.filter(p => p.habits.includes('Walk or bike short trips')).length;
+    const devicesCount = 85 + savedPledges.filter(p => p.habits.includes('Unplug idle chargers')).length;
+
+    document.getElementById('cnt-trips').textContent = tripsCount;
+    document.getElementById('cnt-devices').textContent = devicesCount;
+    document.getElementById('cnt-pledges').textContent = pledgeCount;
+
+    document.getElementById('bar-trips').style.width = `${Math.min(100, (tripsCount / GOAL) * 100)}%`;
+    document.getElementById('bar-devices').style.width = `${Math.min(100, (devicesCount / GOAL) * 100)}%`;
+    document.getElementById('bar-pledges').style.width = `${Math.min(100, (pledgeCount / GOAL) * 100)}%`;
+});
+
+    // User-Driven UN SDG 7 AI Advisor (with Loading / Error / Offline states)
+    const aiForm = document.getElementById('ai-advisor-form');
+    const aiInput = document.getElementById('ai-prompt-input');
+    const aiFocus = document.getElementById('ai-focus-select');
+    const aiApiKeyInput = document.getElementById('ai-api-key-input');
+    const aiClearKeyBtn = document.getElementById('ai-clear-key-btn');
+    const aiKeyStatus = document.getElementById('ai-key-status');
+    const aiBanner = document.getElementById('ai-status-banner');
+    const aiSubmitBtn = document.getElementById('ai-submit-btn');
+    const aiRetryBtn = document.getElementById('ai-retry-btn');
+    const aiOfflineToggle = document.getElementById('ai-offline-toggle');
+    const aiResTitle = document.getElementById('ai-res-title');
+    const aiResBadge = document.getElementById('ai-res-badge');
+    const aiResSummary = document.getElementById('ai-res-summary');
+    const aiResSteps = document.getElementById('ai-res-steps');
+    const aiResEngine = document.getElementById('ai-res-engine');
+
+    const AI_KEY_STORAGE = 'sdg7_gemini_api_key_v1';
+    if (aiApiKeyInput) {
+        const savedKey = localStorage.getItem(AI_KEY_STORAGE) || '';
+        aiApiKeyInput.value = savedKey;
+        const refreshKeyLabel = () => {
+            const hasKey = Boolean(aiApiKeyInput.value.trim());
+            if (aiKeyStatus) {
+                aiKeyStatus.textContent = hasKey
+                    ? 'Mode: Gemini API Key Active (Full Generative AI)'
+                    : 'Mode: Keyless Web Knowledge + On-Device AI';
+            }
+        };
+        refreshKeyLabel();
+        aiApiKeyInput.addEventListener('input', () => {
+            const v = aiApiKeyInput.value.trim();
+            if (v) localStorage.setItem(AI_KEY_STORAGE, v);
+            else localStorage.removeItem(AI_KEY_STORAGE);
+            refreshKeyLabel();
+        });
+        if (aiClearKeyBtn) {
+            aiClearKeyBtn.addEventListener('click', () => {
+                aiApiKeyInput.value = '';
+                localStorage.removeItem(AI_KEY_STORAGE);
+                refreshKeyLabel();
+            });
+        }
+    }
+
+    let lastPromptText = 'How can I cut fossil fuel on short trips near my MRT and park connectors?';
+    let aiRequestSeq = 0;
+
+    function setBanner(type, text) {
+        aiBanner.className = 'status-banner';
+        if (!type) {
+            aiBanner.textContent = '';
+            return;
+        }
+        aiBanner.classList.add('show', type);
+        if (type === 'loading') {
+            aiBanner.innerHTML = `<span class="spinner-ring" aria-hidden="true"></span><span>${text}</span>`;
+        } else {
+            aiBanner.textContent = text;
+        }
+    }
+
+    function isEffectivelyOffline() {
+        return aiOfflineToggle.checked || (typeof navigator !== 'undefined' && navigator.onLine === false);
+    }
+
+    function syncOfflineNotice() {
+        updateLiveOfflineBanner();
+        if (isEffectivelyOffline()) {
+            setBanner('offline', 'Offline mode active: Using local UN SDG 7 benchmarks and saved area data without external network calls.');
+        } else if (!aiBanner.classList.contains('loading') && !aiBanner.classList.contains('error')) {
+            setBanner('', '');
+        }
+    }
+
+    aiOfflineToggle.addEventListener('change', syncOfflineNotice);
+    window.addEventListener('offline', () => {
+        syncOfflineNotice();
+        refreshLiveFeed();
+    });
+    window.addEventListener('online', () => {
+        syncOfflineNotice();
+        refreshLiveFeed();
+    });
+
+    async function runSDG7Advisor(promptText) {
+        const reqId = ++aiRequestSeq;
+        const query = String(promptText || '').trim();
+        if (query) lastPromptText = query;
+
+        const offline = isEffectivelyOffline();
+        const apiKey = aiApiKeyInput ? aiApiKeyInput.value.trim() : '';
+
+        aiSubmitBtn.disabled = true;
+        aiRetryBtn.style.display = 'none';
+        setBanner(
+            'loading',
+            offline
+                ? 'Loading offline answer from local knowledge base...'
+                : apiKey
+                    ? 'Asking Gemini AI...'
+                    : 'Searching web knowledge & UN SDG 7 engine...'
+        );
+
+        const res = await SDG7AIAdvisor.askAdvisor({
+            prompt: query,
+            focus: aiFocus.value,
+            districtName: SGDistrictData.getSelectedDistrict(),
+            calcState: SDG7Store.getCalc(),
+            offline,
+            apiKey
+        });
+
+        if (reqId !== aiRequestSeq) return;
+        aiSubmitBtn.disabled = false;
+
+        if (!res.ok) {
+            setBanner('error', `Error: ${res.message}`);
+            aiRetryBtn.style.display = 'inline-flex';
+            aiResTitle.textContent = res.title;
+            aiResBadge.textContent = 'UN SDG 7 Guardrail / Error';
+            aiResSummary.textContent = res.message;
+            aiResSteps.innerHTML = '';
+            aiResEngine.textContent = 'Status: Blocked — UN SDG 7 questions only';
+            return;
+        }
+
+        if (offline) {
+            setBanner('offline', 'Offline mode: Answered from local knowledge base & calculator state (no internet required).');
+        } else {
+            setBanner('', '');
+        }
+
+        aiRetryBtn.style.display = 'none';
+        aiResTitle.textContent = res.title;
+        aiResBadge.textContent = res.badgeText || (offline ? 'Offline Mode' : 'Answer Ready');
+        aiResSummary.textContent = res.summary;
+        aiResSteps.innerHTML = (res.steps || []).map(step => `<li>${step}</li>`).join('');
+        aiResEngine.textContent = `Engine: ${res.modeLabel}`;
+    }
+
+    aiForm.addEventListener('submit', e => {
+        e.preventDefault();
+        runSDG7Advisor(aiInput.value);
+    });
+
+    aiRetryBtn.addEventListener('click', () => {
+        runSDG7Advisor(aiInput.value || lastPromptText);
+    });
+
+    document.querySelectorAll('#ai-sample-chips .ai-chip').forEach(chip => {
+        chip.addEventListener('click', () => {
+            aiInput.value = chip.dataset.q;
+            runSDG7Advisor(chip.dataset.q);
+        });
+    });
+
+    syncOfflineNotice();
+
+</script>
+
+</body>
+</html>

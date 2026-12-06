@@ -1,0 +1,302 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Today · Global UN SDG 7 Briefing</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+    <script>
+    (function(){
+        try {
+            var t = localStorage.getItem('sdg7_theme_mode_v1');
+            var mode = (t === 'dark') ? 'dark' : 'light';
+            document.documentElement.setAttribute('data-theme', mode);
+            document.documentElement.setAttribute('data-effective-theme', mode);
+        } catch(e) {}
+    })();
+    </script>
+    <link rel="stylesheet" href="styles.css" />
+    <script src="https://unpkg.com/lucide@0.453.0/dist/umd/lucide.min.js"></script>
+</head>
+<body>
+    <header id="site-header">
+        <div class="nav-inner">
+            <a href="index.html" class="brand"><i data-lucide="zap" width="18" height="18"></i> SDG 7 · Clean Energy</a>
+            <div class="nav-right">
+                <button type="button" class="hamburger" id="hamburger-btn" aria-expanded="false" aria-controls="nav-links">
+                    <i data-lucide="menu" width="16" height="16"></i> Menu
+                </button>
+                <nav class="nav-links" id="nav-links">
+                    <a href="index.html"><i data-lucide="home" width="15" height="15"></i> Overview</a>
+                    <a href="today.html"><i data-lucide="globe" width="15" height="15"></i> Today</a>
+                    <a href="calculator.html"><i data-lucide="bar-chart-3" width="15" height="15"></i> Calculator &amp; Charts</a>
+                    <a href="pledge.html"><i data-lucide="check-circle-2" width="15" height="15"></i> Pledge Form</a>
+                    <a href="explore.html"><i data-lucide="search" width="15" height="15"></i> Search &amp; Quiz</a>
+                    <a href="games.html"><i data-lucide="gamepad-2" width="15" height="15"></i> Mini-Games</a>
+                    <a href="about.html"><i data-lucide="info" width="15" height="15"></i> About</a>
+                </nav>
+                <button type="button" class="theme-btn" id="theme-toggle" aria-label="Switch to dark mode">Dark mode</button>
+                <button type="button" class="motion-btn" id="motion-toggle" aria-pressed="false">Reduce motion</button>
+            </div>
+        </div>
+    </header>
+
+    <section class="hero hero-compact" id="top">
+        <canvas id="particle-canvas"></canvas>
+        <div class="hero-content">
+            <h1>Today Around the World</h1>
+            <p>Latest English-language UN SDG 7 clean energy breakthroughs, global solar and wind milestones, and electrification pledges from every region.</p>
+        </div>
+    </section>
+
+    <main>
+        <section id="today-global-pulse">
+            <div class="sec-head">
+                <div>
+                    <h2>Global Clean Energy Pulse · November 2026</h2>
+                    <p>Verified international milestones tracking UN SDG 7 (Affordable &amp; Clean Energy) across Asia-Pacific, Europe, the Americas, Africa, and the Middle East.</p>
+                </div>
+                <span class="live-badge" id="today-live-badge"><span class="live-dot"></span> Global Briefing · English</span>
+            </div>
+            <div id="today-offline-banner" class="status-banner offline" role="status" aria-live="polite"></div>
+
+            <div class="grid-3">
+                <div class="glass-card">
+                    <div class="icon-badge"><i data-lucide="sun" width="20" height="20"></i></div>
+                    <div><span class="counter-val">+4,770 GW</span></div>
+                    <strong>Global Renewable Capacity Expansion</strong>
+                    <p style="font-size:0.88rem; color:var(--muted); margin-top:6px;">IEA <em>Renewables 2026</em> projects nearly 4,800 GW of new renewable power capacity through 2031—making up over 80% of all new power additions worldwide, led by solar PV.</p>
+                    <a class="source-link" href="https://www.iea.org/reports/renewables-2026/executive-summary" target="_blank" rel="noopener noreferrer"><i data-lucide="external-link" width="13" height="13"></i> Source: IEA Renewables 2026</a>
+                </div>
+                <div class="glass-card">
+                    <div class="icon-badge"><i data-lucide="trending-up" width="20" height="20"></i></div>
+                    <div><span class="counter-val">US$ 2.2T</span></div>
+                    <strong>2026 Global Clean Energy Investment</strong>
+                    <p style="font-size:0.88rem; color:var(--muted); margin-top:6px;">Clean energy investment worldwide reaches an estimated US$ 2.2 trillion in 2026—nearly double the US$ 1.2 trillion directed toward fossil fuels.</p>
+                    <a class="source-link" href="https://www.iea.org/reports/world-energy-outlook-2026" target="_blank" rel="noopener noreferrer"><i data-lucide="external-link" width="13" height="13"></i> Source: IEA World Energy Outlook 2026</a>
+                </div>
+                <div class="glass-card">
+                    <div class="icon-badge"><i data-lucide="plug-zap" width="20" height="20"></i></div>
+                    <div><span class="counter-val">75+ Nations</span></div>
+                    <strong>COP31 Global Electrification &amp; Efficiency Pledges</strong>
+                    <p style="font-size:0.88rem; color:var(--muted); margin-top:6px;">Over 75 countries backed the voluntary 35x35 clean electrification target and the Antalya Compact to cut building energy intensity 25% by 2035.</p>
+                    <a class="source-link" href="https://www.irena.org/News/pressreleases/2026/Nov/COP31-Businesses-Governments-Investors-Cities-and-Initiatives-Rally-Behind-Electrification" target="_blank" rel="noopener noreferrer"><i data-lucide="external-link" width="13" height="13"></i> Source: IRENA · COP31 Action Agenda</a>
+                </div>
+            </div>
+        </section>
+
+        <section id="world-dispatches">
+            <div class="sec-head">
+                <div>
+                    <h2>Worldwide Clean Energy Dispatches</h2>
+                    <p>Filter global stories by world region or search by keyword (solar, wind, grid, off-grid, batteries, or transit).</p>
+                </div>
+                <span class="fact-tag" id="today-count-tag" style="margin-top:0;">8 Global Stories</span>
+            </div>
+
+            <div class="today-toolbar">
+                <div class="region-pills" id="region-filter-bar">
+                    <button type="button" class="region-pill active" data-region="All">All Regions</button>
+                    <button type="button" class="region-pill" data-region="Global">Global</button>
+                    <button type="button" class="region-pill" data-region="Asia-Pacific">Asia-Pacific</button>
+                    <button type="button" class="region-pill" data-region="Europe">Europe</button>
+                    <button type="button" class="region-pill" data-region="Americas">Americas</button>
+                    <button type="button" class="region-pill" data-region="Africa & Middle East">Africa &amp; Middle East</button>
+                </div>
+                <div class="search-input-wrap" style="max-width:300px;">
+                    <i data-lucide="search" width="16" height="16"></i>
+                    <input type="text" id="today-search-input" placeholder="Search world updates..." aria-label="Search worldwide clean energy updates" />
+                </div>
+            </div>
+
+            <div class="grid-2" id="world-news-grid"></div>
+        </section>
+    </main>
+
+    <footer>
+        <p><strong>Codefest 2026 UN SDG 7: Affordable &amp; Clean Energy</strong></p>
+        <p><strong>Github:</strong> <a href="https://github.com/alexanderquakezhenwei-boop" target="_blank" rel="noopener noreferrer">alexanderquakezhenwei-boop</a></p>
+        <p><strong>Setup:</strong> Gemini, Suno, Elevenlabs, Ideogram, VS code + Project Folder</p>
+    </footer>
+
+    <script src="common.js"></script>
+    <script>
+    document.addEventListener('DOMContentLoaded', () => {
+        const WORLD_STORIES = [
+            {
+                region: 'Global',
+                location: 'Antalya, Türkiye · United Nations',
+                date: 'November 2026',
+                title: '75+ Countries Back 35x35 Clean Electrification & Green Building Compact at COP31',
+                summary: 'At the COP31 climate talks in Antalya, more than 75 nations endorsed the voluntary 35x35 electrification pledge alongside the Antalya Compact for Energy Efficient Buildings (aiming to cut building operational energy intensity 25% by 2035) and the Antalya AI Pledge to power data centres with low- and zero-emission electricity.',
+                takeaway: 'Daily link: Clean electrification works best when paired with lower home and building energy waste.',
+                sourceName: 'IRENA & UN Climate Action Agenda (Nov 2026)',
+                sourceUrl: 'https://www.irena.org/News/pressreleases/2026/Nov/COP31-Businesses-Governments-Investors-Cities-and-Initiatives-Rally-Behind-Electrification'
+            },
+            {
+                region: 'Global',
+                location: 'Paris, France · International Energy Agency',
+                date: 'November 2026',
+                title: 'Solar PV Set to Overtake Hydropower by 2029 as Renewables Approach 45% of World Power',
+                summary: 'According to the IEA Renewables 2026 report, global wind and solar PV electricity generation will more than double to over 28% of total generation by 2031, with solar PV already surpassing wind and poised to overtake hydropower in 2029 as the world’s largest renewable electricity source.',
+                takeaway: 'Daily link: Daytime solar abundance makes afternoon charging and daylight-first rooms smarter than ever.',
+                sourceName: 'IEA Renewables 2026 Executive Summary',
+                sourceUrl: 'https://www.iea.org/reports/renewables-2026/executive-summary'
+            },
+            {
+                region: 'Asia-Pacific',
+                location: 'Singapore & ASEAN Region',
+                date: 'November 2026',
+                title: 'Singapore Hits 2.0 GWp Solar Milestone & Expands ASEAN Low-Carbon Power Links',
+                summary: 'Singapore reached 2.0 GWp of installed solar capacity on its path to 3.0 GWp by 2030, while Southeast Asia as a whole is projected by the IEA to nearly triple renewable capacity additions over 2026–2031 through utility solar, rooftop installations, and regional grid interconnectors.',
+                takeaway: 'Daily link: Cutting short fossil-fuel trips and standby power supports Singapore’s 0.404 kg CO₂/kWh grid transition.',
+                sourceName: 'EMA Singapore & IEA Renewables 2026',
+                sourceUrl: 'https://www.ema.gov.sg/news-events/news/media-releases/2026/Singapore-to-Accelerate-Solar-Deployment-to-Meet-3-GWp-Solar-Target-by-2030'
+            },
+            {
+                region: 'Asia-Pacific',
+                location: 'Beijing & New Delhi · Asia',
+                date: 'November 2026',
+                title: 'China Scales 592 Virtual Power Plants as India Accelerates Utility & Distributed Solar',
+                summary: 'China’s total installed power capacity reached 4,160 GW in the first 10 months of 2026 alongside 592 virtual power plant projects (+79% year-on-year) that balance wind and solar swings, while India’s grid-connection reforms prioritise high-viability solar PV and battery storage projects.',
+                takeaway: 'Daily link: Smart grids and battery storage smooth out weather variations so clean power stays reliable.',
+                sourceName: 'IEA Renewables 2026 & National Energy Data',
+                sourceUrl: 'https://www.iea.org/reports/renewables-2026/renewable-electricity'
+            },
+            {
+                region: 'Europe',
+                location: 'Brussels & North Sea · European Union & UK',
+                date: 'November 2026',
+                title: 'European Union & UK Accelerate Wind Deployment and Grid Connection Reforms',
+                summary: 'Europe’s renewable capacity is forecast to grow 40% faster between 2026 and 2031 than in the prior six years, driven by faster onshore and offshore wind rollouts, behind-the-meter home batteries, and UK grid queue reforms that fast-track ready clean-power projects.',
+                takeaway: 'Daily link: Faster grid connections turn wind and solar farms into everyday household electricity sooner.',
+                sourceName: 'IEA Renewables 2026 · Europe Outlook',
+                sourceUrl: 'https://www.iea.org/reports/renewables-2026/renewable-electricity'
+            },
+            {
+                region: 'Americas',
+                location: 'Washington, D.C. & Brasília · North & Latin America',
+                date: 'November 2026',
+                title: 'Solar & Battery Storage Surge in the US While Solar Prepares to Top Hydro in Latin America',
+                summary: 'In the United States, utility-scale solar PV and battery energy storage systems are expanding rapidly to meet rising electricity demand, while in Latin America—led by Brazil, Mexico, and Chile—solar PV capacity is projected to overtake hydropower as the region’s largest power source by 2030.',
+                takeaway: 'Daily link: Pairing solar panels with affordable batteries delivers clean electricity after sunset.',
+                sourceName: 'IEA Renewables 2026 · Americas',
+                sourceUrl: 'https://www.iea.org/reports/renewables-2026/renewable-electricity'
+            },
+            {
+                region: 'Africa & Middle East',
+                location: 'Nairobi, Abu Dhabi & Sub-Saharan Africa',
+                date: 'November 2026',
+                title: 'Off-Grid Solar PV Projected to Grow 2.5x to 80 GW, Expanding Clean Electricity Access',
+                summary: 'Off-grid solar PV capacity—led by sub-Saharan Africa, Pakistan, and Southeast Asia—is projected to grow 2.5-fold to around 80 GW by 2031, bringing reliable, affordable electricity and clean-cooking alternatives to tens of millions of households for the first time.',
+                takeaway: 'Daily link: UN SDG 7 is about universal energy access as well as cutting carbon emissions.',
+                sourceName: 'IEA Renewables 2026 & IRENA Youth/Access Reports',
+                sourceUrl: 'https://www.irena.org/Publications/2026/Jul/Renewable-Energy-Statistics-2026'
+            },
+            {
+                region: 'Africa & Middle East',
+                location: 'Riyadh, Cairo & Gulf Region · MENA',
+                date: 'November 2026',
+                title: 'Middle East & North Africa Set to More Than Double Renewable Power Capacity by 2031',
+                summary: 'Strong utility auctions and corporate clean-power demand are lifting the renewable share of electricity generation across the Middle East and North Africa from 6% to 15% by 2031, anchored by record-low-cost desert solar PV and hybrid battery projects.',
+                takeaway: 'Daily link: Competitive solar auctions make clean electricity the lowest-cost new power option worldwide.',
+                sourceName: 'IEA Renewables 2026 · MENA Regional Brief',
+                sourceUrl: 'https://www.iea.org/reports/renewables-2026/renewable-electricity'
+            }
+        ];
+
+        const gridEl = document.getElementById('world-news-grid');
+        const countTag = document.getElementById('today-count-tag');
+        const searchInput = document.getElementById('today-search-input');
+        const offlineBanner = document.getElementById('today-offline-banner');
+        const liveBadge = document.getElementById('today-live-badge');
+        let activeRegion = 'All';
+
+        function updateTodayOfflineState() {
+            const isOffline = (typeof navigator !== 'undefined' && navigator.onLine === false);
+            const cached = window.SGLocalData ? SGLocalData.getCachedMetrics() : null;
+            const stamp = (cached && cached.lastUpdatedFormatted) || (window.SGLocalData ? SGLocalData.formatLastUpdated() : '11/28/26 16:00');
+            if (isOffline) {
+                offlineBanner.textContent = `Offline · last updated at ${stamp}`;
+                offlineBanner.classList.add('show');
+                if (liveBadge) {
+                    liveBadge.innerHTML = `<span class="live-dot"></span> Offline Cached Briefing`;
+                }
+            } else {
+                offlineBanner.classList.remove('show');
+                offlineBanner.textContent = '';
+                if (liveBadge) {
+                    liveBadge.innerHTML = `<span class="live-dot"></span> Global Briefing · English (${stamp})`;
+                }
+            }
+        }
+
+        if (window.SGLocalData) {
+            SGLocalData.fetchLiveMetrics().then(() => updateTodayOfflineState());
+        } else {
+            updateTodayOfflineState();
+        }
+        window.addEventListener('offline', updateTodayOfflineState);
+        window.addEventListener('online', updateTodayOfflineState);
+
+        function renderStories() {
+            const q = searchInput.value.trim().toLowerCase();
+            const filtered = WORLD_STORIES.filter(item => {
+                const matchRegion = activeRegion === 'All' || item.region === activeRegion;
+                const matchQuery = !q || (
+                    item.title.toLowerCase().includes(q) ||
+                    item.summary.toLowerCase().includes(q) ||
+                    item.location.toLowerCase().includes(q) ||
+                    item.region.toLowerCase().includes(q)
+                );
+                return matchRegion && matchQuery;
+            });
+
+            countTag.textContent = `${filtered.length} Global ${filtered.length === 1 ? 'Story' : 'Stories'}`;
+
+            if (!filtered.length) {
+                gridEl.innerHTML = `
+                    <div class="glass-card" style="grid-column: 1 / -1; text-align:center;">
+                        <h3>No matching global updates</h3>
+                        <p style="color:var(--muted); margin-top:6px;">Try clearing your search filter or selecting <strong>All Regions</strong>.</p>
+                    </div>
+                `;
+                return;
+            }
+
+            gridEl.innerHTML = filtered.map(story => `
+                <article class="glass-card">
+                    <div class="world-card-meta">
+                        <span class="region-badge">${story.region}</span>
+                        <span class="date-stamp">${story.location} · ${story.date}</span>
+                    </div>
+                    <h3 style="font-size:1.12rem; margin-bottom:8px;">${story.title}</h3>
+                    <p style="font-size:0.92rem; color:var(--muted);">${story.summary}</p>
+                    <div class="today-takeaway">${story.takeaway}</div>
+                    <a class="source-link" href="${story.sourceUrl}" target="_blank" rel="noopener noreferrer">
+                        <i data-lucide="external-link" width="13" height="13"></i> Source: ${story.sourceName}
+                    </a>
+                </article>
+            `).join('');
+
+            if (window.lucide) lucide.createIcons();
+        }
+
+        document.querySelectorAll('#region-filter-bar .region-pill').forEach(btn => {
+            btn.addEventListener('click', () => {
+                activeRegion = btn.dataset.region;
+                document.querySelectorAll('#region-filter-bar .region-pill').forEach(b => {
+                    b.classList.toggle('active', b === btn);
+                });
+                renderStories();
+            });
+        });
+
+        searchInput.addEventListener('input', renderStories);
+        renderStories();
+    });
+    </script>
+</body>
+</html>

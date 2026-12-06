@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>About &amp; Roadmap · UN SDG 7 Clean Energy</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+    <script>
+    (function(){
+        try {
+            var t = localStorage.getItem('sdg7_theme_mode_v1');
+            var mode = (t === 'dark') ? 'dark' : 'light';
+            document.documentElement.setAttribute('data-theme', mode);
+            document.documentElement.setAttribute('data-effective-theme', mode);
+        } catch(e) {}
+    })();
+    </script>
+    <link rel="stylesheet" href="styles.css" />
+    <script src="https://unpkg.com/lucide@0.453.0/dist/umd/lucide.min.js"></script>
+</head>
+<body>
+    <header id="site-header">
+        <div class="nav-inner">
+            <a href="index.html" class="brand"><i data-lucide="zap" width="18" height="18"></i> SDG 7 · Clean Energy</a>
+            <div class="nav-right">
+                <button type="button" class="hamburger" id="hamburger-btn" aria-expanded="false" aria-controls="nav-links">
+                    <i data-lucide="menu" width="16" height="16"></i> Menu
+                </button>
+                <nav class="nav-links" id="nav-links">
+                    <a href="index.html"><i data-lucide="home" width="15" height="15"></i> Overview</a>
+                    <a href="today.html"><i data-lucide="globe" width="15" height="15"></i> Today</a>
+                    <a href="calculator.html"><i data-lucide="bar-chart-3" width="15" height="15"></i> Calculator &amp; Charts</a>
+                    <a href="pledge.html"><i data-lucide="check-circle-2" width="15" height="15"></i> Pledge Form</a>
+                    <a href="explore.html"><i data-lucide="search" width="15" height="15"></i> Search &amp; Quiz</a>
+                    <a href="games.html"><i data-lucide="gamepad-2" width="15" height="15"></i> Mini-Games</a>
+                    <a href="about.html"><i data-lucide="info" width="15" height="15"></i> About</a>
+                </nav>
+                <button type="button" class="theme-btn" id="theme-toggle" aria-label="Switch to dark mode">Dark mode</button>
+                <button type="button" class="motion-btn" id="motion-toggle" aria-pressed="false">Reduce motion</button>
+            </div>
+        </div>
+    </header>
+
+    <section class="hero hero-compact">
+        <canvas id="particle-canvas"></canvas>
+        <div class="hero-content">
+            <h1>About UN SDG 7 &amp; Project Setup</h1>
+            <p>Understand the official United Nations Sustainable Development Goal 7 targets, Singapore's Green Plan 2030 energy roadmap, and how this hub was built.</p>
+        </div>
+    </section>
+
+    <main>
+        <section>
+            <div class="sec-head">
+                <div>
+                    <h2>UN SDG 7 Official Targets</h2>
+                    <p>Ensure access to affordable, reliable, sustainable, and modern energy for all.</p>
+                </div>
+            </div>
+            <div class="grid-3">
+                <div class="glass-card">
+                    <div class="icon-badge"><i data-lucide="plug-zap" width="20" height="20"></i></div>
+                    <h3>Target 7.1 · Universal Access</h3>
+                    <p>Ensure universal access to affordable, reliable, and modern electricity and clean-cooking services worldwide.</p>
+                    <span class="fact-tag">UN SDG Indicator 7.1.1</span>
+                </div>
+                <div class="glass-card">
+                    <div class="icon-badge"><i data-lucide="sun" width="20" height="20"></i></div>
+                    <h3>Target 7.2 · Renewable Share</h3>
+                    <p>Substantially increase the share of renewable energy—such as solar PV, wind, and hydro—in the global energy mix.</p>
+                    <span class="fact-tag">UN SDG Indicator 7.2.1</span>
+                </div>
+                <div class="glass-card">
+                    <div class="icon-badge"><i data-lucide="gauge" width="20" height="20"></i></div>
+                    <h3>Target 7.3 · Energy Efficiency</h3>
+                    <p>Double the global rate of improvement in energy efficiency across buildings, transport, and everyday appliances.</p>
+                    <span class="fact-tag">UN SDG Indicator 7.3.1</span>
+                </div>
+            </div>
+        </section>
+
+        <section>
+            <div class="sec-head">
+                <div>
+                    <h2>Codefest 2026 Project Architecture &amp; Tools</h2>
+                    <p>Built as a responsive 7-page interactive web hub with persistent browser storage and live Singapore benchmarks.</p>
+                </div>
+            </div>
+            <div class="grid-2">
+                <div class="glass-card">
+                    <h3>7-Page Multi-Hub Structure</h3>
+                    <ul class="ing-list">
+                        <li><i data-lucide="home" width="16" height="16"></i> <strong>Overview (index.html):</strong> Video hero, 20-area SG feed, AI Advisor &amp; audio walkthrough</li>
+                        <li><i data-lucide="globe" width="16" height="16"></i> <strong>Today (today.html):</strong> Global UN SDG 7 clean-energy dispatches by world region</li>
+                        <li><i data-lucide="bar-chart-3" width="16" height="16"></i> <strong>Calculator (calculator.html):</strong> Interactive CO₂ &amp; fuel charts with LTA VES presets</li>
+                        <li><i data-lucide="check-circle-2" width="16" height="16"></i> <strong>Pledge Form (pledge.html):</strong> Real-time validated commitments saved in localStorage</li>
+                        <li><i data-lucide="search" width="16" height="16"></i> <strong>Search &amp; Quiz (explore.html):</strong> Filterable habit directory &amp; 7-question quiz</li>
+                        <li><i data-lucide="gamepad-2" width="16" height="16"></i> <strong>Mini-Games (games.html):</strong> Solar &amp; Wind Catcher + Memory Match</li>
+                        <li><i data-lucide="info" width="16" height="16"></i> <strong>About (about.html):</strong> Official UN targets, data sources &amp; project setup</li>
+                    </ul>
+                </div>
+                <div class="glass-card">
+                    <h3>Creation Stack &amp; Accessibility</h3>
+                    <ul class="ing-list">
+                        <li><i data-lucide="sparkles" width="16" height="16"></i> <strong>AI &amp; Media:</strong> Gemini, Suno theme track, ElevenLabs voiceover &amp; Ideogram</li>
+                        <li><i data-lucide="code-2" width="16" height="16"></i> <strong>Web Stack:</strong> Semantic HTML5, modular CSS (styles.css + media.css) &amp; Vanilla JS</li>
+                        <li><i data-lucide="eye" width="16" height="16"></i> <strong>Accessibility:</strong> Light/Dark mode toggle, Reduce Motion fallback &amp; keyboard navigation</li>
+                        <li><i data-lucide="database" width="16" height="16"></i> <strong>Verified Data:</strong> EMA Singapore Energy Statistics, SingStat M891421 &amp; LTA VES</li>
+                    </ul>
+                    <div style="margin-top:16px;">
+                        <a href="index.html" class="btn btn-primary">Back to Overview</a>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <p><strong>Codefest 2026 UN SDG 7: Affordable &amp; Clean Energy</strong></p>
+        <p><strong>Github:</strong> <a href="https://github.com/alexanderquakezhenwei-boop" target="_blank" rel="noopener noreferrer">alexanderquakezhenwei-boop</a></p>
+        <p><strong>Setup:</strong> Gemini, Suno, Elevenlabs, Ideogram, VS code + Project Folder</p>
+    </footer>
+
+    <script src="common.js"></script>
+</body>
+</html>

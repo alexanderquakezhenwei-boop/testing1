@@ -1,0 +1,313 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Verified Pledge Form · UN SDG 7 Clean Energy</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+    <script>
+    (function(){
+        try {
+            var t = localStorage.getItem('sdg7_theme_mode_v1');
+            var mode = (t === 'dark') ? 'dark' : 'light';
+            document.documentElement.setAttribute('data-theme', mode);
+            document.documentElement.setAttribute('data-effective-theme', mode);
+        } catch(e) {}
+    })();
+    </script>
+    <link rel="stylesheet" href="styles.css" />
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.3/dist/chart.umd.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.9.3/dist/confetti.browser.min.js"></script>
+    <script src="https://unpkg.com/lucide@0.453.0/dist/umd/lucide.min.js"></script>
+</head>
+<body>
+    <header id="site-header">
+        <div class="nav-inner">
+            <a href="index.html" class="brand"><i data-lucide="zap" width="18" height="18"></i> SDG 7 · Clean Energy</a>
+            <div class="nav-right">
+                <button type="button" class="hamburger" id="hamburger-btn" aria-expanded="false" aria-controls="nav-links">
+                    <i data-lucide="menu" width="16" height="16"></i> Menu
+                </button>
+                <nav class="nav-links" id="nav-links">
+                    <a href="index.html"><i data-lucide="home" width="15" height="15"></i> Overview</a>
+                    <a href="today.html"><i data-lucide="globe" width="15" height="15"></i> Today</a>
+                    <a href="calculator.html"><i data-lucide="bar-chart-3" width="15" height="15"></i> Calculator &amp; Charts</a>
+                    <a href="pledge.html"><i data-lucide="check-circle-2" width="15" height="15"></i> Pledge Form</a>
+                    <a href="explore.html"><i data-lucide="search" width="15" height="15"></i> Search &amp; Quiz</a>
+                    <a href="games.html"><i data-lucide="gamepad-2" width="15" height="15"></i> Mini-Games</a>
+                    <a href="about.html"><i data-lucide="info" width="15" height="15"></i> About</a>
+                </nav>
+                <button type="button" class="theme-btn" id="theme-toggle" aria-label="Switch to dark mode">Dark mode</button>
+                <button type="button" class="motion-btn" id="motion-toggle" aria-pressed="false">Reduce motion</button>
+            </div>
+        </div>
+    </header>
+
+    
+<section class="hero hero-compact">
+    <canvas id="particle-canvas"></canvas>
+    <div class="hero-content">
+        <h1>Clean Energy &amp; Smart Power Pledge</h1>
+        <p>Every input is checked in real time before submission, and your verified pledges remain stored after a page refresh.</p>
+    </div>
+</section>
+
+
+    <main>
+        
+<div class="modal-backdrop" id="hero-modal" role="dialog" aria-modal="true" aria-labelledby="hero-modal-title">
+    <div class="modal-box">
+        <h3 id="hero-modal-title" style="color: var(--forest); margin-bottom: 8px;">You're a Clean Energy Champion!</h3>
+        <p id="modal-summary" style="margin-bottom: 18px; color: var(--muted);">Your pledge has been saved to localStorage and added to the class board.</p>
+        <button type="button" class="btn btn-primary" id="close-hero-modal">Awesome!</button>
+    </div>
+</div>
+
+<section>
+    <div class="grid-2">
+        <div class="glass-card">
+            <h2 style="color:var(--forest); margin-bottom:6px;">Make Your Verified Pledge</h2>
+            <p style="color:var(--muted); font-size:0.92rem; margin-bottom:18px;">Complete all fields accurately—every input is validated live.</p>
+
+            <form id="pledge-form" novalidate>
+                <div class="field" id="wrap-name">
+                    <label for="p-name"><span>Full Name *</span></label>
+                    <input type="text" id="p-name" placeholder="e.g., Maya Lin" required minlength="2" maxlength="40" />
+                    <div class="error-msg">Please enter 2–40 letters (no numbers or special symbols).</div>
+                </div>
+
+                <div class="field" id="wrap-email">
+                    <label for="p-email"><span>School or Personal Email *</span></label>
+                    <input type="email" id="p-email" placeholder="e.g., maya.lin@school.edu" required />
+                    <div class="error-msg">Please enter a valid email address (name@domain.com).</div>
+                </div>
+
+                <div class="field" id="wrap-age">
+                    <label for="p-age"><span>Age (10 – 99) *</span></label>
+                    <input type="number" id="p-age" placeholder="e.g., 13" min="10" max="99" required />
+                    <div class="error-msg">Please enter a whole age between 10 and 99.</div>
+                </div>
+
+                <div class="field" id="wrap-mode">
+                    <label for="p-mode"><span>Primary Short-Trip Mode *</span></label>
+                    <select id="p-mode" required>
+                        <option value="">-- Select a clean habit mode --</option>
+                        <option value="Walk or Bike">Walk or Bike (0% fuel)</option>
+                        <option value="Bus or Carpool">Public Bus or Carpool</option>
+                        <option value="Solar & Daylight">Home Daylight &amp; Solar Charging</option>
+                        <option value="Standby Power Cut">Nightly Standby &amp; LED Power Cut</option>
+                    </select>
+                    <div class="error-msg">Please choose one primary habit mode.</div>
+                </div>
+
+                <div class="field" id="wrap-date">
+                    <label for="p-date"><span>Target Start Date (Today or Future) *</span></label>
+                    <input type="date" id="p-date" required />
+                    <div class="error-msg">Please pick today or a future start date.</div>
+                </div>
+
+                <div class="field" id="wrap-habits">
+                    <label><span>Pick at least 2 daily habits *</span><button type="button" class="seg-btn" id="auto-pick-3">Auto-Pick 3</button></label>
+                    <div class="pick-grid" id="pick-grid">
+                        <div class="pick-card" data-habit="Unplug idle chargers"><i data-lucide="plug" width="18" height="18"></i><span>Unplug idle chargers</span></div>
+                        <div class="pick-card" data-habit="Ride bus or carpool"><i data-lucide="bus" width="18" height="18"></i><span>Ride bus or carpool</span></div>
+                        <div class="pick-card" data-habit="Walk or bike short trips"><i data-lucide="bike" width="18" height="18"></i><span>Walk or bike short trips</span></div>
+                        <div class="pick-card" data-habit="Use daylight & solar"><i data-lucide="sun" width="18" height="18"></i><span>Use daylight &amp; solar</span></div>
+                    </div>
+                    <div class="error-msg">Select at least 2 habits above to commit to your pledge.</div>
+                </div>
+
+                <div class="field" id="wrap-note">
+                    <label for="p-note"><span>Action Plan Note (10 – 140 chars) *</span><span id="note-count" style="font-size:0.78rem; color:var(--muted);">0 / 140</span></label>
+                    <textarea id="p-note" rows="3" placeholder="Describe one specific trip or electricity habit you will change this week..." required></textarea>
+                    <div class="error-msg">Write a clear action note between 10 and 140 characters.</div>
+                </div>
+
+                <div class="field" id="wrap-agree">
+                    <label style="justify-content:flex-start; gap:10px; cursor:pointer;">
+                        <input type="checkbox" id="p-agree" style="width:18px; height:18px; accent-color:var(--forest);" />
+                        <span>I confirm my pledge details are accurate *</span>
+                    </label>
+                    <div class="error-msg">You must check the confirmation box before submitting.</div>
+                </div>
+
+                <button type="submit" class="btn btn-primary" style="width:100%;">Verify &amp; Save Pledge</button>
+            </form>
+        </div>
+
+        <div class="glass-card">
+            <div style="display:flex; justify-content:space-between; align-items:center; gap:10px; margin-bottom:14px; flex-wrap:wrap;">
+                <div>
+                    <h2 style="color:var(--forest);">Saved Pledge Board</h2>
+                    <p style="color:var(--muted); font-size:0.9rem;">Stored in your browser—refresh the page to verify persistence.</p>
+                </div>
+                <button type="button" class="btn btn-danger" id="clear-pledges-btn" style="padding:7px 12px; font-size:0.82rem;">Clear All</button>
+            </div>
+            <div id="pledge-list"></div>
+        </div>
+    </div>
+</section>
+
+    </main>
+
+    <footer>
+        <p><strong>Codefest 2026 UN SDG 7: Affordable &amp; Clean Energy</strong></p>
+        <p><strong>Github:</strong> <a href="https://github.com/alexanderquakezhenwei-boop" target="_blank" rel="noopener noreferrer">alexanderquakezhenwei-boop</a></p>
+        <p><strong>Setup:</strong> Gemini, Suno, Elevenlabs, Ideogram, VS code + Project Folder</p>
+    </footer>
+
+    <script src="common.js"></script>
+    
+<script>
+document.addEventListener('DOMContentLoaded', () => {
+    const form = document.getElementById('pledge-form');
+    const nameIn = document.getElementById('p-name');
+    const emailIn = document.getElementById('p-email');
+    const ageIn = document.getElementById('p-age');
+    const modeIn = document.getElementById('p-mode');
+    const dateIn = document.getElementById('p-date');
+    const noteIn = document.getElementById('p-note');
+    const agreeIn = document.getElementById('p-agree');
+    const pickCards = Array.from(document.querySelectorAll('.pick-card'));
+
+    const todayStr = new Date().toISOString().split('T')[0];
+    dateIn.min = todayStr;
+    dateIn.value = todayStr;
+
+    function setFieldState(wrapId, isValid) {
+        const el = document.getElementById(wrapId);
+        el.classList.toggle('invalid', !isValid);
+        el.classList.toggle('valid', isValid);
+        return isValid;
+    }
+
+    const validators = {
+        name: () => setFieldState('wrap-name', /^[A-Za-z][A-Za-z\s'-]{1,39}$/.test(nameIn.value.trim())),
+        email: () => setFieldState('wrap-email', /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(emailIn.value.trim())),
+        age: () => {
+            const n = Number(ageIn.value);
+            return setFieldState('wrap-age', Number.isInteger(n) && n >= 10 && n <= 99);
+        },
+        mode: () => setFieldState('wrap-mode', modeIn.value.trim() !== ''),
+        date: () => setFieldState('wrap-date', dateIn.value !== '' && dateIn.value >= todayStr),
+        habits: () => {
+            const count = pickCards.filter(c => c.classList.contains('picked')).length;
+            return setFieldState('wrap-habits', count >= 2);
+        },
+        note: () => {
+            const len = noteIn.value.trim().length;
+            document.getElementById('note-count').textContent = `${noteIn.value.length} / 140`;
+            return setFieldState('wrap-note', len >= 10 && len <= 140);
+        },
+        agree: () => setFieldState('wrap-agree', agreeIn.checked)
+    };
+
+    nameIn.addEventListener('input', validators.name);
+    emailIn.addEventListener('input', validators.email);
+    ageIn.addEventListener('input', validators.age);
+    modeIn.addEventListener('change', validators.mode);
+    dateIn.addEventListener('change', validators.date);
+    noteIn.addEventListener('input', validators.note);
+    agreeIn.addEventListener('change', validators.agree);
+
+    pickCards.forEach(card => {
+        card.addEventListener('click', () => {
+            card.classList.toggle('picked');
+            validators.habits();
+        });
+    });
+
+    document.getElementById('auto-pick-3').addEventListener('click', () => {
+        pickCards.forEach((c, idx) => c.classList.toggle('picked', idx < 3));
+        validators.habits();
+    });
+
+    function renderPledges() {
+        const listEl = document.getElementById('pledge-list');
+        const records = SDG7Store.getPledges();
+        if (records.length === 0) {
+            listEl.innerHTML = `<p style="color:var(--muted); padding:16px 0;">No pledges saved yet. Fill out the verified form on the left to add your first entry!</p>`;
+            return;
+        }
+        listEl.innerHTML = records.map(r => `
+            <div class="pledge-item">
+                <div>
+                    <strong>${escapeHtml(r.name)}</strong> <span style="color:var(--muted); font-size:0.84rem;">(Age ${r.age} · Starts ${escapeHtml(r.startDate)})</span>
+                    <div style="font-size:0.85rem; color:var(--orange); font-weight:600; margin-top:2px;">${escapeHtml(r.mode)}</div>
+                    <p style="font-size:0.9rem; margin-top:6px;">"${escapeHtml(r.note)}"</p>
+                    <div class="pill-list">${r.habits.map(h => `<span class="pill">${escapeHtml(h)}</span>`).join('')}</div>
+                </div>
+                <button type="button" class="seg-btn" data-del="${r.id}" aria-label="Delete pledge">Remove</button>
+            </div>
+        `).join('');
+
+        listEl.querySelectorAll('[data-del]').forEach(btn => {
+            btn.addEventListener('click', () => {
+                SDG7Store.removePledge(btn.dataset.del);
+                renderPledges();
+            });
+        });
+    }
+
+    function escapeHtml(str) {
+        return String(str).replace(/[&<>"']/g, m => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[m]));
+    }
+
+    const modal = document.getElementById('hero-modal');
+    const closeModalBtn = document.getElementById('close-hero-modal');
+    closeModalBtn.addEventListener('click', () => modal.classList.remove('open'));
+    modal.addEventListener('click', e => { if (e.target === modal) modal.classList.remove('open'); });
+
+    form.addEventListener('submit', e => {
+        e.preventDefault();
+        const results = Object.values(validators).map(fn => fn());
+        if (results.includes(false)) {
+            const firstInvalid = form.querySelector('.field.invalid input, .field.invalid select, .field.invalid textarea');
+            if (firstInvalid) firstInvalid.focus();
+            return;
+        }
+
+        const chosenHabits = pickCards.filter(c => c.classList.contains('picked')).map(c => c.dataset.habit);
+        const entry = {
+            id: String(Date.now()),
+            name: nameIn.value.trim(),
+            email: emailIn.value.trim(),
+            age: Number(ageIn.value),
+            mode: modeIn.value,
+            startDate: dateIn.value,
+            habits: chosenHabits,
+            note: noteIn.value.trim()
+        };
+
+        SDG7Store.addPledge(entry);
+        renderPledges();
+
+        if (!document.body.classList.contains('reduce-motion') && typeof confetti === 'function') {
+            confetti({ particleCount: 75, spread: 75, origin: { x: 0.5, y: 0.65 } });
+        }
+
+        document.getElementById('modal-summary').textContent =
+            `Thank you, ${entry.name}! Your ${entry.habits.length} habits starting ${entry.startDate} are saved and will stay after refresh.`;
+        modal.classList.add('open');
+        closeModalBtn.focus();
+
+        form.reset();
+        dateIn.value = todayStr;
+        document.getElementById('note-count').textContent = '0 / 140';
+        pickCards.forEach(c => c.classList.remove('picked'));
+        form.querySelectorAll('.field').forEach(f => f.classList.remove('valid', 'invalid'));
+    });
+
+    document.getElementById('clear-pledges-btn').addEventListener('click', () => {
+        SDG7Store.savePledges([]);
+        renderPledges();
+    });
+
+    renderPledges();
+});
+</script>
+
+</body>
+</html>

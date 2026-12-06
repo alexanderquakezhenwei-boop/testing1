@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Search & Quiz · UN SDG 7 Clean Energy</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+    <script>
+    (function(){
+        try {
+            var t = localStorage.getItem('sdg7_theme_mode_v1');
+            var mode = (t === 'dark') ? 'dark' : 'light';
+            document.documentElement.setAttribute('data-theme', mode);
+            document.documentElement.setAttribute('data-effective-theme', mode);
+        } catch(e) {}
+    })();
+    </script>
+    <link rel="stylesheet" href="styles.css" />
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.3/dist/chart.umd.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.9.3/dist/confetti.browser.min.js"></script>
+    <script src="https://unpkg.com/lucide@0.453.0/dist/umd/lucide.min.js"></script>
+</head>
+<body>
+    <header id="site-header">
+        <div class="nav-inner">
+            <a href="index.html" class="brand"><i data-lucide="zap" width="18" height="18"></i> SDG 7 · Clean Energy</a>
+            <div class="nav-right">
+                <button type="button" class="hamburger" id="hamburger-btn" aria-expanded="false" aria-controls="nav-links">
+                    <i data-lucide="menu" width="16" height="16"></i> Menu
+                </button>
+                <nav class="nav-links" id="nav-links">
+                    <a href="index.html"><i data-lucide="home" width="15" height="15"></i> Overview</a>
+                    <a href="today.html"><i data-lucide="globe" width="15" height="15"></i> Today</a>
+                    <a href="calculator.html"><i data-lucide="bar-chart-3" width="15" height="15"></i> Calculator &amp; Charts</a>
+                    <a href="pledge.html"><i data-lucide="check-circle-2" width="15" height="15"></i> Pledge Form</a>
+                    <a href="explore.html"><i data-lucide="search" width="15" height="15"></i> Search &amp; Quiz</a>
+                    <a href="games.html"><i data-lucide="gamepad-2" width="15" height="15"></i> Mini-Games</a>
+                    <a href="about.html"><i data-lucide="info" width="15" height="15"></i> About</a>
+                </nav>
+                <button type="button" class="theme-btn" id="theme-toggle" aria-label="Switch to dark mode">Dark mode</button>
+                <button type="button" class="motion-btn" id="motion-toggle" aria-pressed="false">Reduce motion</button>
+            </div>
+        </div>
+    </header>
+
+    
+<section class="hero hero-compact">
+    <canvas id="particle-canvas"></canvas>
+    <div class="hero-content">
+        <h1>Search Clean Habits &amp; Take the Quiz</h1>
+        <p>Filter practical UN SDG 7 actions by keyword or category, then test your skills in the 6-question quiz.</p>
+    </div>
+</section>
+
+
+    <main>
+        
+<section>
+    <div class="sec-head">
+        <div>
+            <h2>Clean Energy &amp; Efficiency Habit Search</h2>
+            <p id="search-count">Showing 8 habits</p>
+        </div>
+    </div>
+
+    <div class="glass-card" style="margin-bottom:20px;">
+        <div class="search-bar">
+            <div class="search-input-wrap">
+                <i data-lucide="search" width="18" height="18"></i>
+                <input type="text" id="habit-search" placeholder="Search habits (e.g., bike, solar, wind, bus, charger, LED)..." />
+            </div>
+            <div class="seg-row" id="cat-filters">
+                <button type="button" class="seg-btn active" data-cat="All">All</button>
+                <button type="button" class="seg-btn" data-cat="Transit">Transit</button>
+                <button type="button" class="seg-btn" data-cat="Home & Solar">Home &amp; Solar</button>
+                <button type="button" class="seg-btn" data-cat="Efficiency & Grid">Efficiency &amp; Grid</button>
+            </div>
+        </div>
+        <div class="grid-3" id="habit-results"></div>
+    </div>
+</section>
+
+<section id="quiz">
+    <div class="sec-head">
+        <div>
+            <h2>Clean Energy &amp; Habits Quiz (7 Questions)</h2>
+            <p>7 questions about everyday clean-energy and smart electricity habits.</p>
+        </div>
+        <span class="fact-tag" id="quiz-best-badge">Best Quiz Score: 0 / 7</span>
+    </div>
+    <div class="glass-card" id="quiz-card">
+        <div style="display:flex; justify-content:space-between; font-weight:700; margin-bottom:10px;">
+            <span id="q-step">Question 1 of 6</span>
+            <span id="q-score">Score: 0</span>
+        </div>
+        <h3 id="q-prompt" style="margin-bottom:14px;"></h3>
+        <div id="q-choices"></div>
+        <div class="quiz-feedback" id="q-feedback"></div>
+        <div style="margin-top:14px;">
+            <button type="button" class="btn btn-primary" id="q-next" style="display:none;">Next</button>
+        </div>
+    </div>
+</section>
+
+    </main>
+
+    <footer>
+        <p><strong>Codefest 2026 UN SDG 7: Affordable &amp; Clean Energy</strong></p>
+        <p><strong>Github:</strong> <a href="https://github.com/alexanderquakezhenwei-boop" target="_blank" rel="noopener noreferrer">alexanderquakezhenwei-boop</a></p>
+        <p><strong>Setup:</strong> Gemini, Suno, Elevenlabs, Ideogram, VS code + Project Folder</p>
+    </footer>
+
+    <script src="common.js"></script>
+    
+<script>
+document.addEventListener('DOMContentLoaded', () => {
+    const habitsDB = [
+        { title: 'Walk or Bike Under 3 km', cat: 'Transit', impact: '0.36–0.48 kg CO₂ saved/trip', source: 'LTA VES 2026 (0.12 kg/km)', url: 'https://onemotoring.lta.gov.sg/', desc: 'Swap solo Band B/C car drop-offs for walking or cycling on nearby school and MRT feeder trips.' },
+        { title: 'MRT, Public Bus & Carpool', cat: 'Transit', impact: 'Up to 60% less CO₂/rider', source: 'LTA Land Transport Master Plan', url: 'https://www.lta.gov.sg/', desc: 'Take Singapore MRT/bus lines or share rides with classmates instead of single-occupancy cars.' },
+        { title: 'Daylight First Study Desk', cat: 'Home & Solar', impact: '0.404 kg CO₂ saved per kWh', source: 'EMA SES 2026 Grid Factor', url: 'https://www.ema.gov.sg/resources/singapore-energy-statistics/chapter2', desc: 'Open curtains and study near natural daylight before switching on room lamps.' },
+        { title: 'Sunny-Hour Device Charging', cat: 'Home & Solar', impact: 'Aligns with 2 GWp SG solar', source: 'EMA Solar Deployment 2026', url: 'https://www.ema.gov.sg/news-events/news/media-releases/2026/Singapore-to-Accelerate-Solar-Deployment-to-Meet-3-GWp-Solar-Target-by-2030', desc: 'Charge laptops and power banks during sunny afternoon hours when Singapore solar PV output peaks.' },
+        { title: 'Unplug Vampire Chargers', cat: 'Home & Solar', impact: 'Stops standby kWh drain', source: 'NEA Energy Efficiency SG', url: 'https://www.nea.gov.sg/', desc: 'Switch off power strips at night so idle chargers and consoles stop drawing electricity.' },
+        { title: 'NEA 5-Tick LEDs & Appliances', cat: 'Efficiency & Grid', impact: 'Up to 75% less lighting power', source: 'NEA Mandatory Energy Labelling', url: 'https://www.nea.gov.sg/', desc: 'Choose high-tick energy-efficient LED bulbs and appliances to lower household electricity bills.' },
+        { title: '25°C Air-Con + Fan Combo', cat: 'Efficiency & Grid', impact: 'Saves ~0.404 kg CO₂ per kWh', source: 'NEA / EMA Climate Friendly SG', url: 'https://www.ema.gov.sg/', desc: 'Set air-conditioners to 25°C and pair with a fan to cut Singapore peak cooling electricity.' },
+        { title: 'Support Regional Clean Grid & Solar', cat: 'Efficiency & Grid', impact: '4 GW low-carbon imports by 2035', source: 'SingStat SDG 7.2.1 (M891421)', url: 'https://tablebuilder.singstat.gov.sg/table/TS/M891421', desc: 'Track Singapore renewable energy share and support rooftop solar and green electricity plans.' }
+    ];
+
+    let activeCat = 'All';
+    const searchInput = document.getElementById('habit-search');
+    const resultsWrap = document.getElementById('habit-results');
+    const countLabel = document.getElementById('search-count');
+
+    function renderHabits() {
+        const q = searchInput.value.trim().toLowerCase();
+        const filtered = habitsDB.filter(item => {
+            const matchCat = activeCat === 'All' || item.cat === activeCat;
+            const matchText = !q || item.title.toLowerCase().includes(q) || item.desc.toLowerCase().includes(q) || item.cat.toLowerCase().includes(q);
+            return matchCat && matchText;
+        });
+
+        countLabel.textContent = `Showing ${filtered.length} of ${habitsDB.length} habits`;
+        if (filtered.length === 0) {
+            resultsWrap.innerHTML = `<p style="color:var(--muted); grid-column:1/-1;">No matching habits found. Try searching "bike", "solar", "bus", "charger", or "LED".</p>`;
+            return;
+        }
+        resultsWrap.innerHTML = filtered.map(h => `
+            <div class="glass-card" style="padding:18px;">
+                <span class="fact-tag" style="margin-top:0; margin-bottom:8px;">${h.cat}</span>
+                <h3 style="font-size:1.1rem; margin-bottom:6px;">${h.title}</h3>
+                <p style="font-size:0.9rem; color:var(--muted); margin-bottom:10px;">${h.desc}</p>
+                <div style="font-size:0.82rem; font-weight:700; color:var(--forest);">Impact: ${h.impact}</div>
+                <a class="source-link" href="${h.url}" target="_blank" rel="noopener noreferrer">Source: ${h.source}</a>
+            </div>
+        `).join('');
+    }
+
+    searchInput.addEventListener('input', renderHabits);
+    document.querySelectorAll('#cat-filters .seg-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+            document.querySelectorAll('#cat-filters .seg-btn').forEach(b => b.classList.remove('active'));
+            btn.classList.add('active');
+            activeCat = btn.dataset.cat;
+            renderHabits();
+        });
+    });
+    renderHabits();
+
+    // Quiz with persistent best score
+    const quizData = [
+        { q: 'For a short 1 km trip nearby, which habit uses zero fossil fuel?', opts: ['Walk or ride a bike', 'Take a solo car', 'Leave a car idling'], ans: 0, tip: 'Walking or biking short trips avoids fuel use.' },
+        { q: 'What is a smart habit on bright afternoons at home?', opts: ['Use natural sunlight first', 'Keep all lamps on', 'Leave chargers plugged in'], ans: 0, tip: 'Daylight lowers daytime lighting energy use.' },
+        { q: 'Which energy sources are cleaner than burning fossil fuels?', opts: ['Sun and wind', 'Coal and petrol', 'Diesel engines'], ans: 0, tip: 'Solar and wind generate clean power.' },
+        { q: 'How can students cut short-trip traffic with friends?', opts: ['Take a bus or carpool', 'Drive separate cars', 'Take extra detours'], ans: 0, tip: 'Shared rides cut the number of vehicles.' },
+        { q: 'What helps you stick to cleaner energy habits?', opts: ['Tracking clean trips & unplugging idle gear', 'Skipping all goals', 'Leaving lights on all night'], ans: 0, tip: 'Tracking clean trips and cutting standby power builds lasting habits.' },
+        { q: 'What is UN SDG 7 focused on?', opts: ['Affordable and clean energy', 'More fossil fuel waste', 'Unreliable power'], ans: 0, tip: 'SDG 7 supports affordable, clean energy.' },
+        { q: 'Why does unplugging idle chargers help energy efficiency?', opts: ['It stops standby power draw', 'It charges batteries faster', 'It increases grid voltage'], ans: 0, tip: 'Devices left plugged in can still draw standby electricity.' }
+    ];
+
+    let bestQuiz = SDG7Store.getNumber(SDG7Store.KEYS.QUIZ_BEST, 0);
+    const bestBadge = document.getElementById('quiz-best-badge');
+    bestBadge.textContent = `Best Quiz Score: ${bestQuiz} / 7`;
+
+    let qIdx = 0, qScore = 0, qLocked = false;
+
+    function renderQuiz() {
+        qLocked = false;
+        const item = quizData[qIdx];
+        document.getElementById('q-step').textContent = `Question ${qIdx + 1} of ${quizData.length}`;
+        document.getElementById('q-score').textContent = `Score: ${qScore}`;
+        document.getElementById('q-prompt').textContent = item.q;
+        document.getElementById('q-feedback').className = 'quiz-feedback';
+        document.getElementById('q-next').style.display = 'none';
+
+        const wrap = document.getElementById('q-choices');
+        wrap.innerHTML = '';
+        item.opts.forEach((opt, i) => {
+            const b = document.createElement('button');
+            b.type = 'button';
+            b.className = 'quiz-opt';
+            b.textContent = opt;
+            b.addEventListener('click', () => answerQ(i, b));
+            wrap.appendChild(b);
+        });
+    }
+
+    function answerQ(choice, btn) {
+        if (qLocked) return;
+        qLocked = true;
+        const item = quizData[qIdx];
+        const all = document.querySelectorAll('.quiz-opt');
+        all.forEach(x => (x.disabled = true));
+        const fb = document.getElementById('q-feedback');
+        fb.classList.add('show');
+        if (choice === item.ans) {
+            qScore++;
+            btn.classList.add('ok');
+            fb.textContent = `Correct! ${item.tip}`;
+        } else {
+            btn.classList.add('no');
+            all[item.ans].classList.add('ok');
+            fb.textContent = `Not quite — ${item.tip}`;
+        }
+        document.getElementById('q-score').textContent = `Score: ${qScore}`;
+        const nextBtn = document.getElementById('q-next');
+        nextBtn.style.display = 'inline-flex';
+        nextBtn.textContent = qIdx === quizData.length - 1 ? 'See Score' : 'Next';
+    }
+
+    document.getElementById('q-next').addEventListener('click', () => {
+        if (qIdx < quizData.length - 1) {
+            qIdx++;
+            renderQuiz();
+        } else {
+            if (qScore > bestQuiz) {
+                bestQuiz = qScore;
+                SDG7Store.setNumber(SDG7Store.KEYS.QUIZ_BEST, bestQuiz);
+                bestBadge.textContent = `Best Quiz Score: ${bestQuiz} / 7`;
+            }
+            document.getElementById('quiz-card').innerHTML = `
+                <h3>Final Score: ${qScore} / ${quizData.length}</h3>
+                <p style="margin:10px 0 16px; color:var(--muted);">Great work! Your best score (${bestQuiz}/7) stays saved after refresh.</p>
+                <button type="button" class="btn btn-primary" onclick="location.reload()">Try Again</button>
+            `;
+        }
+    });
+
+    renderQuiz();
+});
+</script>
+
+</body>
+</html>

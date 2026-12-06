@@ -1,0 +1,379 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Calculator & Charts · UN SDG 7 Clean Energy</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+    <script>
+    (function(){
+        try {
+            var t = localStorage.getItem('sdg7_theme_mode_v1');
+            var mode = (t === 'dark') ? 'dark' : 'light';
+            document.documentElement.setAttribute('data-theme', mode);
+            document.documentElement.setAttribute('data-effective-theme', mode);
+        } catch(e) {}
+    })();
+    </script>
+    <link rel="stylesheet" href="styles.css" />
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.3/dist/chart.umd.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.9.3/dist/confetti.browser.min.js"></script>
+    <script src="https://unpkg.com/lucide@0.453.0/dist/umd/lucide.min.js"></script>
+</head>
+<body>
+    <header id="site-header">
+        <div class="nav-inner">
+            <a href="index.html" class="brand"><i data-lucide="zap" width="18" height="18"></i> SDG 7 · Clean Energy</a>
+            <div class="nav-right">
+                <button type="button" class="hamburger" id="hamburger-btn" aria-expanded="false" aria-controls="nav-links">
+                    <i data-lucide="menu" width="16" height="16"></i> Menu
+                </button>
+                <nav class="nav-links" id="nav-links">
+                    <a href="index.html"><i data-lucide="home" width="15" height="15"></i> Overview</a>
+                    <a href="today.html"><i data-lucide="globe" width="15" height="15"></i> Today</a>
+                    <a href="calculator.html"><i data-lucide="bar-chart-3" width="15" height="15"></i> Calculator &amp; Charts</a>
+                    <a href="pledge.html"><i data-lucide="check-circle-2" width="15" height="15"></i> Pledge Form</a>
+                    <a href="explore.html"><i data-lucide="search" width="15" height="15"></i> Search &amp; Quiz</a>
+                    <a href="games.html"><i data-lucide="gamepad-2" width="15" height="15"></i> Mini-Games</a>
+                    <a href="about.html"><i data-lucide="info" width="15" height="15"></i> About</a>
+                </nav>
+                <button type="button" class="theme-btn" id="theme-toggle" aria-label="Switch to dark mode">Dark mode</button>
+                <button type="button" class="motion-btn" id="motion-toggle" aria-pressed="false">Reduce motion</button>
+            </div>
+        </div>
+    </header>
+
+    
+<section class="hero hero-compact">
+    <canvas id="particle-canvas"></canvas>
+    <div class="hero-content">
+        <h1>Short-Trip Fuel Calculator &amp; Charts</h1>
+        <p>Adjust your daily distance, fuel factor, and clean transport choice. Your inputs automatically stay saved after a refresh.</p>
+    </div>
+</section>
+
+
+    <main>
+        
+<section>
+    <div class="sec-head">
+        <div>
+            <h2>Compare Fossil Fuel vs. Clean Options (kg)</h2>
+            <p>All slider values, timeframe selections, and mode choices persist in localStorage.</p>
+        </div>
+        <button type="button" class="btn btn-ghost" id="reset-calc-btn"><i data-lucide="rotate-ccw" width="16" height="16"></i> Reset Defaults</button>
+    </div>
+    <div class="grid-2">
+        <div class="glass-card">
+            <div class="field">
+                <label for="calc-district-dropdown"><span>Your Neighbourhood (20 Singapore Areas)</span><span id="calc-area-badge" style="font-size:0.82rem; color:var(--forest);"></span></label>
+                <select id="calc-district-dropdown" class="area-select" style="width:100%;">
+                    <optgroup label="North-East Region">
+                        <option value="Ang Mo Kio">Ang Mo Kio</option>
+                        <option value="Kovan">Kovan</option>
+                        <option value="Serangoon">Serangoon</option>
+                        <option value="Hougang">Hougang</option>
+                        <option value="Sengkang">Sengkang</option>
+                        <option value="Punggol">Punggol</option>
+                    </optgroup>
+                    <optgroup label="Central Region">
+                        <option value="Bishan">Bishan</option>
+                        <option value="Toa Payoh">Toa Payoh</option>
+                        <option value="Novena">Novena</option>
+                        <option value="Orchard">Orchard</option>
+                        <option value="Bugis">Bugis</option>
+                        <option value="Queenstown">Queenstown</option>
+                    </optgroup>
+                    <optgroup label="East Region">
+                        <option value="Tampines">Tampines</option>
+                        <option value="Bedok">Bedok</option>
+                        <option value="Pasir Ris">Pasir Ris</option>
+                    </optgroup>
+                    <optgroup label="North Region">
+                        <option value="Woodlands">Woodlands</option>
+                        <option value="Yishun">Yishun</option>
+                    </optgroup>
+                    <optgroup label="West Region">
+                        <option value="Jurong East">Jurong East</option>
+                        <option value="Clementi">Clementi</option>
+                        <option value="Choa Chu Kang">Choa Chu Kang</option>
+                    </optgroup>
+                </select>
+                <p id="calc-district-tip" style="font-size:0.84rem; color:var(--muted); margin-top:8px;"></p>
+            </div>
+            <div class="field" id="f-km">
+                <label for="km-slider"><span>Short trip distance (km/day)</span><span id="km-readout">5 km</span></label>
+                <input type="range" id="km-slider" min="1" max="30" value="5" />
+            </div>
+            <div class="field" id="f-rate">
+                <label for="kg-rate"><span>CO₂ / Fuel factor (kg per km, 0.05 – 1.00)</span></label>
+                <input type="number" id="kg-rate" min="0.05" max="1" step="0.01" value="0.12" />
+                <div class="error-msg">Enter a valid emission factor between 0.05 and 1.00 kg/km.</div>
+                <div class="seg-row" style="margin-top:8px;" id="lta-presets">
+                    <button type="button" class="seg-btn" data-factor="0.09">LTA Band A (0.09)</button>
+                    <button type="button" class="seg-btn" data-factor="0.12">LTA Band B (0.12)</button>
+                    <button type="button" class="seg-btn" data-factor="0.16">LTA Band C1 (0.16)</button>
+                </div>
+                <a class="source-link" href="https://onemotoring.lta.gov.sg/" target="_blank" rel="noopener noreferrer"><i data-lucide="external-link" width="13" height="13"></i> Source: LTA Singapore VES 2026 CO₂ Bands &amp; EMA SES 2026</a>
+            </div>
+            <div class="field">
+                <label>Timeframe</label>
+                <div class="seg-row" id="period-row">
+                    <button type="button" class="seg-btn active" data-mult="1" data-label="Daily">Daily</button>
+                    <button type="button" class="seg-btn" data-mult="7" data-label="Weekly">Weekly</button>
+                    <button type="button" class="seg-btn" data-mult="30" data-label="Monthly">Monthly</button>
+                    <button type="button" class="seg-btn" data-mult="365" data-label="Yearly">Yearly</button>
+                </div>
+            </div>
+            <div class="field">
+                <label>Cleaner Option</label>
+                <div class="seg-row" id="clean-row">
+                    <button type="button" class="seg-btn active" data-share="0">Walk / Bike (0%)</button>
+                    <button type="button" class="seg-btn" data-share="0.2">Clean E-Bike (20%)</button>
+                    <button type="button" class="seg-btn" data-share="0.4">Bus / Shared (40%)</button>
+                </div>
+            </div>
+        </div>
+
+        <div class="glass-card">
+            <h3>Fossil Fuel Comparison (kg)</h3>
+            <p id="chart-summary" style="font-size: 0.92rem; color: var(--muted); margin-bottom: 12px;"></p>
+            <div class="chart-wrap">
+                <canvas id="fuel-chart"></canvas>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section>
+    <div class="grid-2">
+        <div class="glass-card">
+            <h3>Fuel Saved vs. Remaining Share</h3>
+            <p style="font-size: 0.9rem; color: var(--muted); margin-bottom: 12px;">Breakdown of how much fossil fuel your cleaner habit eliminates.</p>
+            <div class="chart-wrap">
+                <canvas id="share-chart"></canvas>
+            </div>
+        </div>
+        <div class="glass-card">
+            <h3>Annual Impact Projection</h3>
+            <p style="font-size: 0.9rem; color: var(--muted); margin-bottom: 16px;">Based on your current daily short-trip distance:</p>
+            <div style="display:flex; flex-direction:column; gap:14px;">
+                <div>
+                    <span class="counter-val" id="yearly-saved-kg">0 kg</span>
+                    <div style="color:var(--muted); font-weight:600;">Fossil fuel saved per year</div>
+                </div>
+                <div>
+                    <span class="counter-val" id="yearly-km-clean">0 km</span>
+                    <div style="color:var(--muted); font-weight:600;">Clean human-powered or shared distance/year</div>
+                </div>
+                <a href="pledge.html" class="btn btn-primary" style="align-self:flex-start;">Lock In This Habit on Pledge Page</a>
+            </div>
+        </div>
+    </div>
+</section>
+
+    </main>
+
+    <footer>
+        <p><strong>Codefest 2026 UN SDG 7: Affordable &amp; Clean Energy</strong></p>
+        <p><strong>Github:</strong> <a href="https://github.com/alexanderquakezhenwei-boop" target="_blank" rel="noopener noreferrer">alexanderquakezhenwei-boop</a></p>
+        <p><strong>Setup:</strong> Gemini, Suno, Elevenlabs, Ideogram, VS code + Project Folder</p>
+    </footer>
+
+    <script src="common.js"></script>
+    
+<script>
+document.addEventListener('DOMContentLoaded', () => {
+    const kmSlider = document.getElementById('km-slider');
+    const kgRate = document.getElementById('kg-rate');
+    const rateField = document.getElementById('f-rate');
+    const summaryEl = document.getElementById('chart-summary');
+    let state = SDG7Store.getCalc();
+
+    if (!state.mult) state.mult = 1;
+    if (!state.periodLabel) state.periodLabel = 'Daily';
+    if (typeof state.cleanShare !== 'number') state.cleanShare = 0;
+
+    kmSlider.value = state.km || 5;
+    kgRate.value = state.rate || 0.12;
+
+    document.querySelectorAll('#period-row .seg-btn').forEach(btn => {
+        btn.classList.toggle('active', Number(btn.dataset.mult) === Number(state.mult));
+    });
+    document.querySelectorAll('#clean-row .seg-btn').forEach(btn => {
+        btn.classList.toggle('active', Number(btn.dataset.share) === Number(state.cleanShare));
+    });
+
+    const isDark = () => window.SDG7GetEffectiveTheme ? window.SDG7GetEffectiveTheme() === 'dark' : (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches);
+
+    let fuelChart = null;
+    let shareChart = null;
+
+    if (typeof Chart !== 'undefined') {
+        const fuelCtx = document.getElementById('fuel-chart').getContext('2d');
+        fuelChart = new Chart(fuelCtx, {
+            type: 'bar',
+            data: {
+                labels: ['Solo Petrol Car', 'Cleaner Option'],
+                datasets: [{
+                    label: 'Fossil Fuel (kg)',
+                    data: [0.6, 0],
+                    backgroundColor: ['#F97316', '#22C55E'],
+                    borderRadius: 10,
+                    borderSkipped: false
+                }]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                plugins: {
+                    legend: { display: false },
+                    tooltip: { callbacks: { label: ctx => `${ctx.parsed.y} kg` } }
+                },
+                scales: {
+                    x: { ticks: { color: isDark() ? '#F3F4F6' : '#1F2937' }, grid: { display: false } },
+                    y: {
+                        beginAtZero: true,
+                        ticks: { color: isDark() ? '#9CA3AF' : '#4B5563' },
+                        grid: { color: isDark() ? 'rgba(255,255,255,0.1)' : 'rgba(31,41,55,0.08)' }
+                    }
+                }
+            }
+        });
+
+        const shareCtx = document.getElementById('share-chart').getContext('2d');
+        shareChart = new Chart(shareCtx, {
+            type: 'doughnut',
+            data: {
+                labels: ['Fossil Fuel Eliminated (kg)', 'Remaining Fuel Used (kg)'],
+                datasets: [{
+                    data: [0.6, 0],
+                    backgroundColor: ['#22C55E', '#F97316'],
+                    borderWidth: 0
+                }]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                plugins: {
+                    legend: {
+                        position: 'bottom',
+                        labels: { color: isDark() ? '#F3F4F6' : '#1F2937', font: { weight: '600' } }
+                    }
+                }
+            }
+        });
+    }
+
+    function updateAll() {
+        const km = Math.min(30, Math.max(1, Number(kmSlider.value) || 5));
+        const rawRate = Number(kgRate.value);
+        const validRate = Number.isFinite(rawRate) && rawRate >= 0.05 && rawRate <= 1;
+
+        rateField.classList.toggle('invalid', !validRate);
+        rateField.classList.toggle('valid', validRate);
+
+        const rate = validRate ? rawRate : 0.12;
+        state.km = km;
+        state.rate = rate;
+        SDG7Store.saveCalc(state);
+
+        document.getElementById('km-readout').textContent = `${km} km`;
+        const carKg = +(km * rate * state.mult).toFixed(2);
+        const cleanKg = +(carKg * state.cleanShare).toFixed(2);
+        const savedKg = +(carKg - cleanKg).toFixed(2);
+
+        if (summaryEl) {
+            summaryEl.textContent =
+                `${state.periodLabel}: Solo car ${carKg} kg · Cleaner ${cleanKg} kg (Saved ${savedKg} kg)`;
+        }
+
+        const yearlySaved = +(km * rate * 365 * (1 - state.cleanShare)).toFixed(1);
+        document.getElementById('yearly-saved-kg').textContent = `${yearlySaved} kg`;
+        document.getElementById('yearly-km-clean').textContent = `${km * 365} km`;
+
+        if (fuelChart) {
+            fuelChart.data.datasets[0].data = [carKg, cleanKg];
+            fuelChart.options.scales.x.ticks.color = isDark() ? '#F3F4F6' : '#1F2937';
+            fuelChart.options.scales.y.ticks.color = isDark() ? '#9CA3AF' : '#4B5563';
+            fuelChart.options.scales.y.grid.color = isDark() ? 'rgba(255,255,255,0.1)' : 'rgba(31,41,55,0.08)';
+            fuelChart.update();
+        }
+
+        if (shareChart) {
+            shareChart.data.datasets[0].data = [savedKg, cleanKg];
+            shareChart.options.plugins.legend.labels.color = isDark() ? '#F3F4F6' : '#1F2937';
+            shareChart.update();
+        }
+    }
+
+    const calcDistDropdown = document.getElementById('calc-district-dropdown');
+
+    function applyCalcDistrict(name, setTypicalKm = false) {
+        const chosen = SGDistrictData.setSelectedDistrict(name);
+        const prof = SGDistrictData.getProfile(chosen);
+        if (calcDistDropdown) calcDistDropdown.value = chosen;
+        document.getElementById('calc-area-badge').textContent = `${prof.name} (${prof.region})`;
+        document.getElementById('calc-district-tip').textContent = `${prof.transitHighlight} — ${prof.cleanHabitTip}`;
+        if (setTypicalKm) {
+            kmSlider.value = prof.shortTripKm;
+            kgRate.value = prof.ltaBandPreset;
+        }
+        updateAll();
+    }
+
+    if (calcDistDropdown) {
+        calcDistDropdown.addEventListener('change', () => applyCalcDistrict(calcDistDropdown.value, true));
+    }
+
+    document.querySelectorAll('#period-row .seg-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+            document.querySelectorAll('#period-row .seg-btn').forEach(b => b.classList.remove('active'));
+            btn.classList.add('active');
+            state.mult = Number(btn.dataset.mult);
+            state.periodLabel = btn.dataset.label;
+            updateAll();
+        });
+    });
+
+    document.querySelectorAll('#clean-row .seg-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+            document.querySelectorAll('#clean-row .seg-btn').forEach(b => b.classList.remove('active'));
+            btn.classList.add('active');
+            state.cleanShare = Number(btn.dataset.share);
+            updateAll();
+        });
+    });
+
+    document.querySelectorAll('#lta-presets .seg-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+            kgRate.value = btn.dataset.factor;
+            updateAll();
+        });
+    });
+
+    SGLocalData.fetchLiveMetrics();
+
+    kmSlider.addEventListener('input', updateAll);
+    kgRate.addEventListener('input', updateAll);
+
+    document.getElementById('reset-calc-btn').addEventListener('click', () => {
+        state = { km: 5, rate: 0.12, mult: 1, periodLabel: 'Daily', cleanShare: 0 };
+        kmSlider.value = 5;
+        kgRate.value = 0.12;
+        document.querySelectorAll('#period-row .seg-btn').forEach(b => b.classList.toggle('active', b.dataset.mult === '1'));
+        document.querySelectorAll('#clean-row .seg-btn').forEach(b => b.classList.toggle('active', b.dataset.share === '0'));
+        updateAll();
+    });
+
+    if (window.matchMedia) {
+        window.addEventListener('sdg7:themechange', updateAll);
+    }
+
+    applyCalcDistrict(SGDistrictData.getSelectedDistrict(), false);
+});</script>
+
+</body>
+</html>

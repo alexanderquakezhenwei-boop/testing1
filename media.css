@@ -1,0 +1,70 @@
+/* ==========================================================================
+   HERO VIDEO BACKGROUND & MEDIA STYLES (media.css)
+   ========================================================================== */
+
+.hero.hero-video-section {
+    position: relative;
+    overflow: hidden;
+    background-color: var(--forest);
+}
+
+.hero-video {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    z-index: 1;
+}
+
+.hero-overlay {
+    position: absolute;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.55);
+    z-index: 2;
+    pointer-events: none;
+    transition: background 0.3s ease;
+}
+
+html[data-effective-theme="dark"] .hero-overlay {
+    background: rgba(0, 0, 0, 0.72);
+}
+
+.hero-pause-btn {
+    position: absolute;
+    top: 16px;
+    right: 20px;
+    z-index: 10;
+    background: rgba(0, 0, 0, 0.6);
+    color: #FFFFFF;
+    border: 1px solid rgba(255, 255, 255, 0.3);
+    padding: 6px 12px;
+    border-radius: 8px;
+    font-family: 'Inter', sans-serif;
+    font-size: 0.8rem;
+    font-weight: 600;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    backdrop-filter: blur(8px);
+    transition: background 0.2s ease, transform 0.2s ease;
+}
+
+.hero-pause-btn:hover {
+    background: rgba(0, 0, 0, 0.8);
+    transform: translateY(-1px);
+}
+
+/* Reduce Motion -> Poster Image Only */
+body.reduce-motion .hero-video,
+.hero.reduced .hero-video {
+    display: none;
+}
+
+body.reduce-motion .hero.hero-video-section,
+.hero.reduced {
+    background-image: url('assets/banner.jpg');
+    background-size: cover;
+    background-position: center;
+}
